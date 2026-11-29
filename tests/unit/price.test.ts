@@ -12,30 +12,35 @@ const unit = (id: string) => {
 
 describe('cijene zgrade B', () => {
   it.each(buildingBUnits.map((u) => [u.unit, u.area] as const))(
-    '%s: cijena = m² × 4000, popust = m² × 3800',
+    '%s: cijena = prodajna m² × 3900, popust = m² × 3800',
     (_id, area) => {
-      expect(cents(price(area, site))).toBe(cents(area * 4000));
+      expect(cents(price(area, site))).toBe(cents(area * 3900));
       expect(cents(discountedPrice(area, site))).toBe(cents(area * 3800));
     },
   );
 
+  it('postavke cijene: 3.900 €/m², popust 100 €/m²', () => {
+    expect(site.pricing.pricePerM2).toBe(3900);
+    expect(site.pricing.earlyDiscountPerM2).toBe(100);
+  });
+
   it('izričite očekivane vrijednosti', () => {
-    expect(price(unit('S4').area, site)).toBe(255280);
-    expect(price(unit('S5').area, site)).toBe(262200);
-    expect(price(unit('S6').area, site)).toBe(255280);
-    expect(discountedPrice(unit('S4').area, site)).toBe(242516);
-    expect(discountedPrice(unit('S5').area, site)).toBe(249090);
-    expect(discountedPrice(unit('S6').area, site)).toBe(242516);
-    expect(saving(unit('S5').area, site)).toBe(13110);
+    expect(price(unit('S4').area, site)).toBe(266253);
+    expect(price(unit('S5').area, site)).toBe(274209);
+    expect(price(unit('S6').area, site)).toBe(266253);
+    expect(discountedPrice(unit('S4').area, site)).toBe(259426);
+    expect(discountedPrice(unit('S5').area, site)).toBe(267178);
+    expect(discountedPrice(unit('S6').area, site)).toBe(259426);
+    expect(saving(unit('S5').area, site)).toBe(7031);
   });
 
   it('formatira iznose i površine u hr-HR', () => {
-    expect(formatEUR(255280)).toBe(`255.280${NBSP}€`);
-    expect(formatEUR(262200)).toBe(`262.200${NBSP}€`);
-    expect(formatEUR(4000)).toBe(`4.000${NBSP}€`);
-    expect(formatEUR(200)).toBe(`200${NBSP}€`);
-    expect(formatM2(63.82)).toBe(`63,82${NBSP}m²`);
-    expect(formatM2(99.08)).toBe(`99,08${NBSP}m²`);
+    expect(formatEUR(266253)).toBe(`266.253${NBSP}€`);
+    expect(formatEUR(274209)).toBe(`274.209${NBSP}€`);
+    expect(formatEUR(3900)).toBe(`3.900${NBSP}€`);
+    expect(formatEUR(100)).toBe(`100${NBSP}€`);
+    expect(formatM2(68.27)).toBe(`68,27${NBSP}m²`);
+    expect(formatM2(89.22)).toBe(`89,22${NBSP}m²`);
     expect(formatM2(65.5)).toBe(`65,50${NBSP}m²`);
   });
 });
