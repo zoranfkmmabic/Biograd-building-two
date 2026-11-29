@@ -1,0 +1,25 @@
+---
+import { site } from '../data';
+import { telHref } from '../lib/building';
+
+interface Props { lang?: 'hr' | 'en' | 'de' }
+const { lang = 'hr' } = Astro.props;
+const t = {
+  hr: { h: 'Kontakt', lead: 'Stanove prodajemo izravno, bez agencije. Javite nam se i dogovorite razgledavanje ili video poziv.', note: 'Na upite odgovaramo na hrvatskom i engleskom jeziku.', phone: 'Telefon', mail: 'E-pošta' },
+  en: { h: 'Contact', lead: 'We sell directly, with no agency.', note: 'We answer inquiries in Croatian and English.', phone: 'Phone', mail: 'Email' },
+  de: { h: 'Kontakt', lead: 'Wir verkaufen direkt, ohne Makler.', note: 'Wir antworten gerne auf Englisch oder Kroatisch.', phone: 'Telefon', mail: 'E-Mail' },
+}[lang];
+---
+
+<section id="kontakt" class="section" aria-labelledby="kontakt-h">
+  <div class="wrap">
+    <h2 id="kontakt-h">{t.h}</h2>
+    <p class="lead">{t.lead}</p>
+    <ul class="contact-list">
+      <li><span>{t.phone}</span><a href={telHref}>{site.contact.phone}</a></li>
+      <li><span>{t.mail}</span><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
+      <li><span>WhatsApp</span><a href={`https://wa.me/${site.contact.whatsapp}`} rel="noopener">{site.contact.phone}</a></li>
+    </ul>
+    <p class="note">{t.note}</p>
+  </div>
+</section>

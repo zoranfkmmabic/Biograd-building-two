@@ -2,6 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mp-premium-biograd",
   "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true },
+  // Potrebno za `npx wrangler preview` (link za pregled svakog Pull Requesta).
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"

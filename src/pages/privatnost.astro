@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data';
+---
+
+<Base path="/privatnost/" noindex title="Privatnost | MP Premium" description="Kako ova stranica postupa s osobnim podacima.">
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Privatnost</h1>
+      <p class="note">Nacrt — bit će dopunjeno.</p>
+      <p>Ova stranica ne koristi kolačiće (cookies) i ne prikazuje oglase.</p>
+      <p>Za mjerenje posjeta planiramo upotrijebiti analitiku koja ne koristi kolačiće i ne prepoznaje pojedine posjetitelje. Kad bude uključena, ovdje ćemo je opisati.</p>
+      <p>Upiti se trenutačno šalju isključivo e-poštom na <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>, telefonom ili putem WhatsAppa. Vaše podatke koristimo samo za odgovor na upit.</p>
+      <p>Voditelj obrade: {site.company.name}, OIB {site.company.oib}, {site.company.address}.</p>
+      <p><a href="/">Natrag na početnu stranicu</a></p>
+    </div>
+  </section>
+</Base>
