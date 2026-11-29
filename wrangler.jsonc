@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mp-premium-biograd",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+  // Tajne (TURNSTILE_SECRET, NOTIFY_EMAIL) se NE upisuju ovdje: `wrangler secret put` ili Cloudflare nadzorna ploča.
+}

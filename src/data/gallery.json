@@ -1,0 +1,21 @@
+[
+  {"file":"/img/hero.webp","caption":"Vizualizacija projekta: zgrade, vrtovi i parking","type":"vizualizacija"},
+  {"file":"/img/zgrada-a.webp","caption":"Završena zgrada A na Putu Grande, stvarna fotografija","type":"stvarna fotografija"},
+  {"file":"/img/zgrada-a-2.webp","caption":"Završena zgrada A; desno u pozadini vidi se gradilište zgrade B, stvarna fotografija","type":"stvarna fotografija"},
+  {"file":"/img/zgrada-a-3.webp","caption":"Zgrada A, ulaz i popločeni parking, stvarna fotografija","type":"stvarna fotografija"},
+  {"file":"/img/zgrada-a-zapad.webp","caption":"Zgrada A, zapadno pročelje s roletama i parkingom, stvarna fotografija","type":"stvarna fotografija"},
+  {"file":"/img/gradiliste-jug.webp","caption":"Gradilište zgrade B s juga, studeni 2026.: prizemlje izliveno i ozidano","type":"stvarna fotografija"},
+  {"file":"/img/gradiliste-istok.webp","caption":"Gradilište zgrade B s istoka, gdje će biti ulaz, studeni 2026.","type":"stvarna fotografija"},
+  {"file":"/img/gradiliste-sjever.webp","caption":"Sa sjevera: temelji zgrade B lijevo, zgrada A u pozadini, studeni 2026.","type":"stvarna fotografija"},
+  {"file":"/img/garden.webp","caption":"Privatni vrt i terasa bez rubova u prizemlju","type":"vizualizacija"},
+  {"file":"/img/aerial.webp","caption":"Pogled iz zraka na projekt","type":"vizualizacija"},
+  {"file":"/img/side.webp","caption":"Zgrade i vrtovi","type":"vizualizacija"},
+  {"file":"/img/living.webp","caption":"Dnevni boravak","type":"vizualizacija"},
+  {"file":"/img/lounge.webp","caption":"Dnevni boravak s izlazom na terasu","type":"vizualizacija"},
+  {"file":"/img/kitchen.webp","caption":"Kuhinja","type":"vizualizacija"},
+  {"file":"/img/bath.webp","caption":"Kupaonica","type":"vizualizacija"},
+  {"file":"/img/town.webp","caption":"Biograd na Moru s mora: riva, palme i zvonik","type":"Wikimedia Commons","credit":"japus (CC BY 2.5), lienyuan lee (CC BY 3.0), Andrej Neuherz (CC BY-SA 3.0), nepoznati autor (CC BY-SA 3.0)","license":"CC BY 2.5 / CC BY 3.0 / CC BY-SA 3.0"},
+  {"file":"/img/riva.webp","caption":"Riva i stari grad","type":"Wikimedia Commons","credit":"japus (CC BY 2.5), lienyuan lee (CC BY 3.0), Andrej Neuherz (CC BY-SA 3.0), nepoznati autor (CC BY-SA 3.0)","license":"CC BY 2.5 / CC BY 3.0 / CC BY-SA 3.0"},
+  {"file":"/img/sunset.webp","caption":"Zalasci sunca nad lukom","type":"Wikimedia Commons","credit":"japus (CC BY 2.5), lienyuan lee (CC BY 3.0), Andrej Neuherz (CC BY-SA 3.0), nepoznati autor (CC BY-SA 3.0)","license":"CC BY 2.5 / CC BY 3.0 / CC BY-SA 3.0"},
+  {"file":"/img/coast.webp","caption":"Obala i borove šume","type":"Wikimedia Commons","credit":"japus (CC BY 2.5), lienyuan lee (CC BY 3.0), Andrej Neuherz (CC BY-SA 3.0), nepoznati autor (CC BY-SA 3.0)","license":"CC BY 2.5 / CC BY 3.0 / CC BY-SA 3.0"}
+]

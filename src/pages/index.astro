@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import { site, buildingBUnits } from '../data';
+import { price, discountedPrice, formatEUR, formatM2 } from '../lib/price';
+
+const title = 'Stanovi na prodaju Biograd na Moru · Novogradnja zgrada B | MP Premium';
+const description = `Novogradnja u Biogradu na Moru: stanovi na prodaju u zgradi B, ${site.buildingB.address.split(',')[0]}, ${formatEUR(site.pricing.pricePerM2)}/m², privatni vrtovi, dodatni WC, 2 parkirna mjesta, 10 minuta od plaže Soline.`;
+const statusLabel = { slobodno: 'Slobodno', rezervirano: 'Rezervirano', prodano: 'Prodano' } as const;
+const sideLabel = { zapad: 'Zapad', istok: 'Istok' } as const;
+---
+
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <img src="/img/logo.png" alt="MP Premium Real Estate" width="900" height="607" />
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Živite ondje gdje drugi ljetuju.</h1>
+      <p class="lead">
+        Novogradnja u Biogradu na Moru: zgrada B sa {buildingBUnits.length} stanova, svaki s
+        dodatnim WC-om i dva parkirna mjesta.
+      </p>
+
+      <h2>Stanovi u zgradi B</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Stan</th>
+              <th scope="col">Etaža</th>
+              <th scope="col">Strana</th>
+              <th scope="col" class="num">Površina</th>
+              <th scope="col" class="num">Cijena</th>
+              <th scope="col" class="num">S popustom</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {buildingBUnits.map((u) => {
+              const free = u.status !== 'prodano';
+              return (
+                <tr>
+                  <th scope="row">{u.unit}</th>
+                  <td>{u.floorLabel}</td>
+                  <td>{sideLabel[u.side]}</td>
+                  <td class="num">{formatM2(u.area)}</td>
+                  <td class="num">{free ? formatEUR(price(u.area, site)) : '–'}</td>
+                  <td class="num">{free ? formatEUR(discountedPrice(u.area, site)) : '–'}</td>
+                  <td><span class={`pill ${u.status}`}>{statusLabel[u.status]}</span></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Cijena je {formatEUR(site.pricing.pricePerM2)} po m², PDV je uključen. Popust
+        od {formatEUR(site.pricing.earlyDiscountPerM2)} po m² vrijedi uz uplatu 50 % cijene do
+        siječnja 2027. Stanovi se prodaju nenamješteni.
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        <a href={`tel:${site.contact.phone.replaceAll(' ', '')}`}>{site.contact.phone}</a> ·
+        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+      </p>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>© {site.company.name} · OIB {site.company.oib} · {site.company.address}</p>
+        <p>Zgrada B: {site.buildingB.address}. Prikazi su vizualizacije; stanovi se prodaju nenamješteni.</p>
+      </div>
+    </footer>
+  </body>
+</html>

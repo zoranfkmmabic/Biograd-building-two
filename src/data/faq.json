@@ -1,0 +1,166 @@
+[
+  {
+    "question": "Kolika je cijena i što je uključeno?",
+    "keywords": [
+      "cijen",
+      "kosta",
+      "košta",
+      "eur",
+      "€",
+      "skup",
+      "uključen",
+      "ukljucen",
+      "parking",
+      "parkir",
+      "garaž"
+    ],
+    "answer": "Cijena je 4.000 €/m² za sve stanove u zgradi B. Slobodni stanovi koštaju od 255.280 € (S4 i S6) do 262.200 € (S5). U cijenu su uključena 2 parkirna mjesta, klima-uređaj u svakoj prostoriji i potpuno opremljena kupaonica te dodatni WC."
+  },
+  {
+    "question": "Koji su stanovi još slobodni?",
+    "keywords": [
+      "slobod",
+      "dostup",
+      "prodan",
+      "ostal"
+    ],
+    "answer": "U zgradi B slobodni su S4 (1. kat, istok, 63,82 m²), S5 (2. kat, zapad, 65,55 m²) i S6 (2. kat, istok, 63,82 m²). Prizemlje i zapadni stan na 1. katu su prodani."
+  },
+  {
+    "question": "Kada je useljenje?",
+    "keywords": [
+      "useljen",
+      "gotov",
+      "završ",
+      "zavrs",
+      "rok",
+      "kada",
+      "kad "
+    ],
+    "answer": "Zgrada B bit će useljiva u studenom 2027."
+  },
+  {
+    "question": "Kako izgleda plaćanje?",
+    "keywords": [
+      "plać",
+      "plac",
+      "kapar",
+      "rata",
+      "rate",
+      "predugovor",
+      "avans",
+      "uvjet",
+      "popust",
+      "akcij"
+    ],
+    "answer": "Ako uplatite 50 % cijene odmah, a najkasnije do siječnja 2027., dobivate popust od 200 € po m². Ostatak plaćate prema dogovoru, a može i stambenim kreditom. Stan kupujete izravno od investitora, bez agencije."
+  },
+  {
+    "question": "Mogu li kupiti stan kreditom?",
+    "keywords": [
+      "kredit",
+      "banka",
+      "banke",
+      "stambeni"
+    ],
+    "answer": "Da. Banka isplaćuje kredit tek nakon izdavanja uporabne dozvole, pa se kod kupnje isključivo kreditom popust ne odobrava. Popust od 200 € po m² ipak možete dobiti ako 50 % cijene uplatite odmah, a ostatak financirate kreditom."
+  },
+  {
+    "question": "Je li PDV uključen i koji su porezi?",
+    "keywords": [
+      "pdv",
+      "porez",
+      "promet",
+      "troškovi kupnje",
+      "javni bilježnik",
+      "biljeznik"
+    ],
+    "answer": "PDV je uključen u cijenu. Budući da stan kupujete od tvrtke, ne plaćate porez na promet nekretnina. Prodaja ide izravno od investitora, bez agencije, pa uštedite i oko 2 % provizije."
+  },
+  {
+    "question": "Mogu li stranci kupiti stan?",
+    "keywords": [
+      "stran",
+      "foreign",
+      "eu ",
+      "državljan",
+      "drzavljan",
+      "njemač",
+      "nijem",
+      "austrij",
+      "sloven",
+      "talijan",
+      "madžar",
+      "češk"
+    ],
+    "answer": "Državljani EU-a kupuju nekretnine u Hrvatskoj pod istim uvjetima kao hrvatski državljani. Za kupce izvan EU-a vrijede posebna pravila, pa nam se javite i rado ćemo pomoći."
+  },
+  {
+    "question": "Koliko je do mora i plaže?",
+    "keywords": [
+      "more",
+      "mora",
+      "plaž",
+      "plaz",
+      "soline",
+      "udaljen",
+      "centar",
+      "daleko"
+    ],
+    "answer": "Do plaže Soline, centra Biograda i aquaparka Dalmaland ima oko 10 minuta hoda."
+  },
+  {
+    "question": "Što je od opreme uključeno?",
+    "keywords": [
+      "oprem",
+      "kuhinj",
+      "namješt",
+      "namjest",
+      "klima",
+      "grijanj",
+      "kupaon",
+      "wc",
+      "ključ u ruke"
+    ],
+    "answer": "Kupaonica je potpuno opremljena vrhunskim markama (Hansgrohe, Kolpa San, Laufen). Tu su i dodatni WC, video portafon s umjetnom inteligencijom, električne rolete, podno grijanje u hodniku, WC-ima i dnevnom boravku, klima-uređaj u svakoj prostoriji, porculanske pločice, stolarija sa skrivenim šarkama, kamene stepenice i protuprovalna vrata. Stanovi se prodaju nenamješteni, a uređenje po sustavu „ključ u ruke“ nudimo po dogovoru."
+  },
+  {
+    "question": "Mogu li stan iznajmljivati turistima?",
+    "keywords": [
+      "iznajm",
+      "najam",
+      "turist",
+      "apartman",
+      "investic",
+      "zarad",
+      "booking",
+      "airbnb"
+    ],
+    "answer": "Da, stan možete iznajmljivati turistima. U ovom dijelu Biograda ipak više ljudi živi u stanovima i po osam mjeseci godišnje, pa je okruženje mirno i stambeno."
+  },
+  {
+    "question": "Prodajete li preko agencije?",
+    "keywords": [
+      "agencij",
+      "posrednik",
+      "provizij",
+      "investitor",
+      "direktno",
+      "izravno"
+    ],
+    "answer": "Ne. Stanove prodajemo izravno, bez agencije, pa kupac uštedi oko 2 % provizije."
+  },
+  {
+    "question": "Mogu li pogledati stan uživo?",
+    "keywords": [
+      "pogled",
+      "razgled",
+      "posjet",
+      "uživo",
+      "uzivo",
+      "vidjeti",
+      "obilaz"
+    ],
+    "answer": "Naravno. Zgrada A je dovršena i isto je izvedena, pa uživo vidite točno ono što kupujete. Nazovite +385 91 947 5006 ili pišite na info@mp-premium.com i dogovorit ćemo termin."
+  }
+]

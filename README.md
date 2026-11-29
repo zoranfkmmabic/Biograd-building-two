@@ -1,0 +1,86 @@
+# MP Premium – Zgrada B, Biograd na Moru
+
+Ovo je internetska stranica za prodaju stanova u **Zgradi B** projekta MP Premium u Biogradu na Moru (Ulica Krešimira Ćosića 1, 23210 Biograd na Moru). Stranica je na hrvatskom, engleskom i njemačkom jeziku.
+
+Stanove prodaje izravno tvrtka **MP PREMIUM REAL ESTATE d.o.o.**, bez agencije.
+
+## Trenutno stanje
+
+- **Faza 0 – u izradi.** Trenutno se postavlja sam projekt. Stranica još nije objavljena.
+- **Adresa stranice uživo:** uskoro.
+
+## Poveznice
+
+- Repozitorij (mjesto gdje se čuva sadržaj stranice): https://github.com/zoranfkmmabic/Biograd-building-two
+- Adresa stranice uživo: uskoro
+- Korisnički vodič za vlasnika: [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
+- Temelji projekta: [docs/FOUNDATIONS.md](docs/FOUNDATIONS.md)
+- Zapis odluka vlasnika: [docs/DECISIONS.md](docs/DECISIONS.md)
+- Plan izrade: [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md)
+- Povijest promjena: [CHANGELOG.md](CHANGELOG.md)
+
+## Kako promijeniti status stana ili cijenu
+
+Podatke o stanovima i cijenama mijenjate na jednom mjestu, na GitHubu, u pregledniku. Ništa ne morate instalirati.
+
+### Promjena statusa stana
+
+1. Otvorite https://github.com/zoranfkmmabic/Biograd-building-two
+2. Kliknite mapu **src**, pa mapu **data**.
+3. Kliknite datoteku **units.json**.
+4. Kliknite ikonu **olovke** (Edit this file) u gornjem desnom dijelu.
+5. Pronađite stan, npr. `"id": "B-S4"` (B = zgrada B, S4 = stan S4). U istom bloku pronađite `"status"` i promijenite riječ u navodnicima. Dopuštene su samo tri riječi: `"slobodno"`, `"rezervirano"` i `"prodano"`. Pazite da ne obrišete navodnike ni zareze.
+6. Kliknite **Commit changes…** (zeleni gumb gore desno).
+7. Odaberite **Create a new branch for this commit and start a pull request** i kliknite **Propose changes**.
+8. Kliknite **Create pull request**.
+9. Pričekajte nekoliko minuta. Pored naziva **CI** mora biti **zelena kvačica**. Ako je kvačica crvena (križić), nemojte spajati promjenu. Pogledajte poglavlje „Što ako nešto ne radi” u korisničkom vodiču.
+10. Kliknite **Merge pull request**, pa **Confirm merge**. Stranica se objavljuje uživo za oko 2 minute.
+
+### Promjena cijene po m²
+
+Cijena svakog stana računa se sama: površina stana puta cijena po m². Zato mijenjate samo jedan broj.
+
+1. Kao i kod statusa, otvorite mapu **src**, pa mapu **data**.
+2. Kliknite datoteku **site.json**, pa ikonu **olovke**.
+3. Pronađite `"pricePerM2"` i promijenite broj, npr. `4000`. Pišite samo broj, bez točke i zareza.
+4. Ostali koraci isti su kao kod statusa, od koraka 6.
+
+Cijene stanova ručno ne upisujte nigdje drugdje. Iznos popusta za rano plaćanje nalazi se u istoj datoteci, u retku `"earlyDiscountPerM2"`.
+
+## Kako se stranica objavljuje
+
+Svaka promjena prolazi iste korake:
+
+1. Promjena se priprema na **zasebnoj grani** (branch, posebna kopija sadržaja). Stranica uživo ostaje netaknuta.
+2. Otvara se **zahtjev za spajanje** (Pull Request), odnosno prijedlog promjene.
+3. Automatski testovi (**CI**) provjeravaju promjenu. Ako test padne (crveni križić), ništa se ne objavljuje, a stranica uživo ostaje ista. Test štiti stranicu od pogrešaka, npr. tipkarske greške u statusu.
+4. Vlasnik dobiva **pregledni link** i gleda promjenu. (od Faze 1)
+5. Vlasnik kaže „da”.
+6. Promjena se spaja u glavnu granu **main**.
+7. Stranica je uživo za oko 2 minute. (od Faze 1, kad se poveže Cloudflare)
+
+## Za developere
+
+Naredbe se pokreću u terminalu, u mapi projekta. Stranica je statička (Astro), a objavljuje se na platformi Cloudflare Workers.
+
+```
+npm install        # instalira potrebne pakete (dovoljno jednom)
+npm run dev        # pokreće lokalni pregled stranice na računalu
+npm run build      # gradi objavljenu verziju stranice
+npm run check      # provjerava ispravnost koda i podataka
+npm test           # pokreće testove (uključujući testove cijena)
+npm run test:site  # provjerava gotovu stranicu (poveznice, slike)
+```
+
+### Struktura projekta
+
+```
+src/data/      podaci: units.json (stanovi), site.json (cijena, kontakti, tvrtka), faq.json (pitanja i odgovori)
+src/pages/     stranice
+public/img/    fotografije i slike
+public/js/     JavaScript datoteke (skripte za stranicu)
+docs/          dokumentacija projekta
+CHANGELOG.md   povijest promjena
+```
+
+Pravilo: svi podaci o stanovima, cijenama i kontaktima nalaze se samo u mapi `src/data`. Ne mijenjajte druge datoteke bez dogovora.

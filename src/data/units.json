@@ -1,0 +1,498 @@
+[
+  {
+    "id": "B-S1",
+    "building": "B",
+    "unit": "S1",
+    "floor": 0,
+    "floorLabel": "Prizemlje",
+    "side": "zapad",
+    "area": 99.08,
+    "status": "prodano",
+    "extraWC": true,
+    "garden": 132.6,
+    "rooms": [
+      {
+        "name": "Ulaz/hodnik",
+        "area": 3.9
+      },
+      {
+        "name": "Dnevni boravak",
+        "area": 27.6
+      },
+      {
+        "name": "Kupaonica",
+        "area": 4.5
+      },
+      {
+        "name": "Spavaća soba 1",
+        "area": 10.9
+      },
+      {
+        "name": "Spavaća soba 2",
+        "area": 11.4
+      },
+      {
+        "name": "Natkrivena terasa",
+        "area": 11.3
+      },
+      {
+        "name": "Otvorena terasa",
+        "area": 5.1
+      }
+    ],
+    "description": "Prostran stan u prizemlju s natkrivenom i otvorenom terasom te bujnim privatnim vrtom, idealnim za bazen ili dječju igru.",
+    "floorPlan": "/img/tlocrt-s1.webp"
+  },
+  {
+    "id": "B-S2",
+    "building": "B",
+    "unit": "S2",
+    "floor": 0,
+    "floorLabel": "Prizemlje",
+    "side": "istok",
+    "area": 86.48,
+    "status": "prodano",
+    "extraWC": true,
+    "garden": 180.1,
+    "rooms": [
+      {
+        "name": "Ulaz/hodnik",
+        "area": 3.9
+      },
+      {
+        "name": "Dnevni boravak",
+        "area": 26.2
+      },
+      {
+        "name": "Kupaonica",
+        "area": 4.5
+      },
+      {
+        "name": "Spavaća soba 1",
+        "area": 10.9
+      },
+      {
+        "name": "Spavaća soba 2",
+        "area": 11.4
+      },
+      {
+        "name": "Natkrivena terasa",
+        "area": 9.9
+      },
+      {
+        "name": "Otvorena terasa",
+        "area": 6.5
+      }
+    ],
+    "description": "Stan u prizemlju s najvećim vrtom u zgradi i dnevnim boravkom savršenim za druženje.",
+    "floorPlan": "/img/tlocrt-s2.webp"
+  },
+  {
+    "id": "B-S3",
+    "building": "B",
+    "unit": "S3",
+    "floor": 1,
+    "floorLabel": "1. kat",
+    "side": "zapad",
+    "area": 65.55,
+    "status": "prodano",
+    "extraWC": true,
+    "garden": null,
+    "rooms": [
+      {
+        "name": "Ulaz/hodnik",
+        "area": 3.9
+      },
+      {
+        "name": "Dnevni boravak",
+        "area": 27.6
+      },
+      {
+        "name": "Kupaonica",
+        "area": 4.5
+      },
+      {
+        "name": "Spavaća soba 1",
+        "area": 10.9
+      },
+      {
+        "name": "Spavaća soba 2",
+        "area": 11.4
+      },
+      {
+        "name": "Natkrivena terasa",
+        "area": 9
+      }
+    ],
+    "description": "Učinkovit i udoban stan na prvom katu s velikim dnevnim boravkom i natkrivenom terasom.",
+    "floorPlan": "/img/tlocrt-s3.webp"
+  },
+  {
+    "id": "B-S4",
+    "building": "B",
+    "unit": "S4",
+    "floor": 1,
+    "floorLabel": "1. kat",
+    "side": "istok",
+    "area": 63.82,
+    "status": "slobodno",
+    "extraWC": true,
+    "garden": null,
+    "rooms": [
+      {
+        "name": "Ulaz/hodnik",
+        "area": 3.9
+      },
+      {
+        "name": "Dnevni boravak",
+        "area": 26.2
+      },
+      {
+        "name": "Kupaonica",
+        "area": 4.5
+      },
+      {
+        "name": "Spavaća soba 1",
+        "area": 10.9
+      },
+      {
+        "name": "Spavaća soba 2",
+        "area": 11.4
+      },
+      {
+        "name": "Natkrivena terasa",
+        "area": 7.7
+      }
+    ],
+    "description": "Praktičan stan na prvom katu, na istočnoj strani uz ulaz u zgradu, s dvije spavaće sobe i natkrivenom terasom.",
+    "floorPlan": "/img/tlocrt-s4.webp"
+  },
+  {
+    "id": "B-S5",
+    "building": "B",
+    "unit": "S5",
+    "floor": 2,
+    "floorLabel": "2. kat",
+    "side": "zapad",
+    "area": 65.55,
+    "status": "slobodno",
+    "extraWC": true,
+    "garden": null,
+    "rooms": [
+      {
+        "name": "Ulaz/hodnik",
+        "area": 3.9
+      },
+      {
+        "name": "Dnevni boravak",
+        "area": 27.6
+      },
+      {
+        "name": "Kupaonica",
+        "area": 4.5
+      },
+      {
+        "name": "Spavaća soba 1",
+        "area": 10.9
+      },
+      {
+        "name": "Spavaća soba 2",
+        "area": 11.4
+      },
+      {
+        "name": "Natkrivena terasa",
+        "area": 9
+      }
+    ],
+    "description": "Stan na vrhu zgrade s pogledom, velikim dnevnim boravkom od 27,6 m² i natkrivenom terasom.",
+    "floorPlan": "/img/tlocrt-s5.webp"
+  },
+  {
+    "id": "B-S6",
+    "building": "B",
+    "unit": "S6",
+    "floor": 2,
+    "floorLabel": "2. kat",
+    "side": "istok",
+    "area": 63.82,
+    "status": "slobodno",
+    "extraWC": true,
+    "garden": null,
+    "rooms": [
+      {
+        "name": "Ulaz/hodnik",
+        "area": 3.9
+      },
+      {
+        "name": "Dnevni boravak",
+        "area": 26.2
+      },
+      {
+        "name": "Kupaonica",
+        "area": 4.5
+      },
+      {
+        "name": "Spavaća soba 1",
+        "area": 10.9
+      },
+      {
+        "name": "Spavaća soba 2",
+        "area": 11.4
+      },
+      {
+        "name": "Natkrivena terasa",
+        "area": 7.7
+      }
+    ],
+    "description": "Stan na vrhu zgrade s jednostavnim, svijetlim rasporedom i pogledom.",
+    "floorPlan": "/img/tlocrt-s6.webp"
+  },
+  {
+    "id": "A-S1",
+    "building": "A",
+    "unit": "S1",
+    "floor": 0,
+    "floorLabel": "Prizemlje",
+    "side": "zapad",
+    "area": 99.08,
+    "status": "prodano",
+    "extraWC": false,
+    "garden": 132.6,
+    "rooms": [
+      {
+        "name": "Ulaz/hodnik",
+        "area": 3.9
+      },
+      {
+        "name": "Dnevni boravak",
+        "area": 27.6
+      },
+      {
+        "name": "Kupaonica",
+        "area": 4.5
+      },
+      {
+        "name": "Spavaća soba 1",
+        "area": 10.9
+      },
+      {
+        "name": "Spavaća soba 2",
+        "area": 11.4
+      },
+      {
+        "name": "Natkrivena terasa",
+        "area": 11.3
+      },
+      {
+        "name": "Otvorena terasa",
+        "area": 5.1
+      }
+    ],
+    "description": null,
+    "floorPlan": null
+  },
+  {
+    "id": "A-S2",
+    "building": "A",
+    "unit": "S2",
+    "floor": 0,
+    "floorLabel": "Prizemlje",
+    "side": "istok",
+    "area": 86.48,
+    "status": "prodano",
+    "extraWC": false,
+    "garden": 180.1,
+    "rooms": [
+      {
+        "name": "Ulaz/hodnik",
+        "area": 3.9
+      },
+      {
+        "name": "Dnevni boravak",
+        "area": 26.2
+      },
+      {
+        "name": "Kupaonica",
+        "area": 4.5
+      },
+      {
+        "name": "Spavaća soba 1",
+        "area": 10.9
+      },
+      {
+        "name": "Spavaća soba 2",
+        "area": 11.4
+      },
+      {
+        "name": "Natkrivena terasa",
+        "area": 9.9
+      },
+      {
+        "name": "Otvorena terasa",
+        "area": 6.5
+      }
+    ],
+    "description": null,
+    "floorPlan": null
+  },
+  {
+    "id": "A-S3",
+    "building": "A",
+    "unit": "S3",
+    "floor": 1,
+    "floorLabel": "1. kat",
+    "side": "zapad",
+    "area": 65.55,
+    "status": "prodano",
+    "extraWC": false,
+    "garden": null,
+    "rooms": [
+      {
+        "name": "Ulaz/hodnik",
+        "area": 3.9
+      },
+      {
+        "name": "Dnevni boravak",
+        "area": 27.6
+      },
+      {
+        "name": "Kupaonica",
+        "area": 4.5
+      },
+      {
+        "name": "Spavaća soba 1",
+        "area": 10.9
+      },
+      {
+        "name": "Spavaća soba 2",
+        "area": 11.4
+      },
+      {
+        "name": "Natkrivena terasa",
+        "area": 9
+      }
+    ],
+    "description": null,
+    "floorPlan": null
+  },
+  {
+    "id": "A-S4",
+    "building": "A",
+    "unit": "S4",
+    "floor": 1,
+    "floorLabel": "1. kat",
+    "side": "istok",
+    "area": 63.82,
+    "status": "prodano",
+    "extraWC": false,
+    "garden": null,
+    "rooms": [
+      {
+        "name": "Ulaz/hodnik",
+        "area": 3.9
+      },
+      {
+        "name": "Dnevni boravak",
+        "area": 26.2
+      },
+      {
+        "name": "Kupaonica",
+        "area": 4.5
+      },
+      {
+        "name": "Spavaća soba 1",
+        "area": 10.9
+      },
+      {
+        "name": "Spavaća soba 2",
+        "area": 11.4
+      },
+      {
+        "name": "Natkrivena terasa",
+        "area": 7.7
+      }
+    ],
+    "description": null,
+    "floorPlan": null
+  },
+  {
+    "id": "A-S5",
+    "building": "A",
+    "unit": "S5",
+    "floor": 2,
+    "floorLabel": "2. kat",
+    "side": "zapad",
+    "area": 65.55,
+    "status": "prodano",
+    "extraWC": false,
+    "garden": null,
+    "rooms": [
+      {
+        "name": "Ulaz/hodnik",
+        "area": 3.9
+      },
+      {
+        "name": "Dnevni boravak",
+        "area": 27.6
+      },
+      {
+        "name": "Kupaonica",
+        "area": 4.5
+      },
+      {
+        "name": "Spavaća soba 1",
+        "area": 10.9
+      },
+      {
+        "name": "Spavaća soba 2",
+        "area": 11.4
+      },
+      {
+        "name": "Natkrivena terasa",
+        "area": 9
+      }
+    ],
+    "description": null,
+    "floorPlan": null
+  },
+  {
+    "id": "A-S6",
+    "building": "A",
+    "unit": "S6",
+    "floor": 2,
+    "floorLabel": "2. kat",
+    "side": "istok",
+    "area": 63.82,
+    "status": "prodano",
+    "extraWC": false,
+    "garden": null,
+    "rooms": [
+      {
+        "name": "Ulaz/hodnik",
+        "area": 3.9
+      },
+      {
+        "name": "Dnevni boravak",
+        "area": 26.2
+      },
+      {
+        "name": "Kupaonica",
+        "area": 4.5
+      },
+      {
+        "name": "Spavaća soba 1",
+        "area": 10.9
+      },
+      {
+        "name": "Spavaća soba 2",
+        "area": 11.4
+      },
+      {
+        "name": "Natkrivena terasa",
+        "area": 7.7
+      }
+    ],
+    "description": null,
+    "floorPlan": null
+  }
+]
