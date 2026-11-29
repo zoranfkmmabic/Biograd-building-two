@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Phase 4: English and German (planned)
+
+## [0.3.0] — 2026-11-29 (inquiry form live, tested end to end)
+
 ### Phase 3: inquiries that work
 
 #### Added
