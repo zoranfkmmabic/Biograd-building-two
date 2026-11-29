@@ -2,6 +2,16 @@
 
 Every decision the owner makes is recorded here, newest first.
 
+## 2026-11-29 — Release 0.3.0 (inquiry form live)
+
+| # | Question | Decision |
+|---|---|---|
+| 38 | Where leads go | Stored in Cloudflare D1 `mp-premium-leads`, then emailed via **Resend** to the owner's **Gmail** (Resend account opened with Gmail; info@ needs domain verification at mojsite.com later). Buyer copy off (`SEND_BUYER_COPY=false`) until a sending domain is verified. |
+| 39 | Spam protection | Cloudflare Turnstile widget "MP Premium upiti" (hostname `mp-premium.workers.dev`). Embedded/automated browsers fail it (error 600010) — expected; tested OK from the owner's phone. |
+| 40 | Secrets | `TURNSTILE_SECRET`, `RESEND_API_KEY`, `NOTIFY_EMAIL`, `IP_SALT` stored as encrypted Worker secrets in the Cloudflare dashboard (never in Git). Build variable `PUBLIC_TURNSTILE_SITE_KEY`. Workers Builds deploy command `npm run deploy` (deploy + D1 migrations). |
+| 41 | Repo visibility | Owner keeps the repo **public**; GitHub Support asked to purge the accidentally pushed PDF (PR #9 commits). |
+| 42 | Reply promise | Success message: "Javit ćemo vam se u najkraćem roku, najčešće unutar 24 sata." |
+
 ## 2026-11-29 — Round 3a (areas and price from the architectural project)
 
 | # | Question | Decision |

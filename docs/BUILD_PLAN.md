@@ -1,6 +1,6 @@
 # Build plan — MP Premium · Zgrada B website
 
-Status: **Approved 29 Nov 2026. Phases 0–2 done and live (0.2.0). Next: Phase 3.**
+Status: **Approved 29 Nov 2026. Phases 0–3 done and live (0.3.0). Next: Phase 4 (EN + DE).**
 Source of truth: [FOUNDATIONS.md](FOUNDATIONS.md). Date: 29 Nov 2026.
 
 ## How we work
