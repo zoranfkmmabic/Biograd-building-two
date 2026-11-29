@@ -1,6 +1,6 @@
 # Build plan — MP Premium · Zgrada B website
 
-Status: **DRAFT v2 (Round 1 answers applied, see DECISIONS.md), waiting for owner approval.** No code is written until approved.
+Status: **Approved 29 Nov 2026. Phases 0–1 done and live (0.1.0). Next: Phase 2.**
 Source of truth: [FOUNDATIONS.md](FOUNDATIONS.md). Date: 29 Nov 2026.
 
 ## How we work
