@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Phase 3: inquiry backend (PR #8, waiting for Resend/Turnstile setup)
+- Google Earth 3D button in Lokacija
+
+## [0.2.1] — 2026-11-29
+
 ### Areas, floor plans and price from the architectural project (29 Nov 2026)
 
 #### Changed
