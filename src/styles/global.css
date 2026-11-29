@@ -377,6 +377,7 @@ tbody tr:hover td, tbody tr.sel td { background: rgba(255, 255, 255, 0.08); }
 .karta-play { min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 999px; background: var(--sea); color: #04282c; font: 700 0.9375rem var(--font); cursor: pointer; }
 .js .karta-play { display: inline-block; }
 .karta-play { display: none; }
+a.karta-play { display: inline-flex; align-items: center; text-decoration: none; }
 .karta-map { position: relative; height: 32.5rem; background: #cfe6ec; }
 .karta-hint { position: absolute; left: 0.75rem; bottom: 2.1rem; z-index: 2; background: rgba(7, 54, 62, 0.9); color: #fff; font-size: 0.8125rem; padding: 0.35rem 0.75rem; border-radius: 999px; pointer-events: none; }
 .karta-note { margin: 0; padding: 0.6rem 1.75rem 1rem; font-size: 0.8125rem; color: var(--mute); max-width: none; }
