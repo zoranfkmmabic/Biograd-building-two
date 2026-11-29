@@ -11,7 +11,7 @@ describe('izvedeni podaci zgrade', () => {
     expect(remainingPhrase(3)).toBe('preostala su još samo 3 stana');
     expect(remainingPhrase(1)).toBe('preostao je još samo 1 stan');
     expect(freePhrase(3)).toBe('3 slobodna stana');
-    expect(deadlineLabel('2027-01-31')).toBe('siječnja 2027.');
+    expect(deadlineLabel('2027-01-31')).toBe('31. siječnja 2027.');
     expect(moveInLabel('2027-11')).toBe('11/2027.');
   });
 });

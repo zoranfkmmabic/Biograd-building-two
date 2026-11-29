@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/img/logo.png';
+import { site } from '../data';
+
+interface Props { lang: 'hr' | 'en' | 'de' }
+const { lang } = Astro.props;
+const ui = {
+  hr: { disclaimer: 'Prikazi su vizualizacije; stanovi se prodaju nenamješteni.', privacy: 'Privatnost', b: 'Zgrada B' },
+  en: { disclaimer: 'Images are visualisations; apartments are sold unfurnished.', privacy: 'Privacy', b: 'Building B' },
+  de: { disclaimer: 'Darstellungen sind Visualisierungen; die Wohnungen werden unmöbliert verkauft.', privacy: 'Datenschutz', b: 'Gebäude B' },
+}[lang];
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="flogo">
+      <Image src={logo} alt="MP Premium" width={84} densities={[1, 2]} format="webp" />
+      <div>
+        <p>© {site.company.name} · OIB {site.company.oib} · {site.company.address}</p>
+        <p>{ui.b}: {site.buildingB.address} · {ui.disclaimer}</p>
+      </div>
+    </div>
+    <p class="footer-links">
+      <a href="/impressum/">Impressum</a>
+      <a href="/privatnost/">{ui.privacy}</a>
+    </p>
+  </div>
+</footer>

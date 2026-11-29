@@ -1,163 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Trust from '../components/Trust.astro';
+import Project from '../components/Project.astro';
+import BuildingB from '../components/BuildingB.astro';
+import BuildingA from '../components/BuildingA.astro';
+import Gallery from '../components/Gallery.astro';
+import Quality from '../components/Quality.astro';
+import WhyBiograd from '../components/WhyBiograd.astro';
+import Location from '../components/Location.astro';
+import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
-import { site, buildingAUnits, buildingBUnits } from '../data';
-import { price, discountedPrice, formatEUR, formatM2 } from '../lib/price';
-import {
-  freeUnits,
-  freeCount,
-  lowestFreePrice,
-  buildingASoldOut,
-  remainingPhrase,
-  freePhrase,
-  deadlineLabel,
-  moveInLabel,
-  telHref,
-} from '../lib/building';
+import Chat from '../components/Chat.astro';
+import { site } from '../data';
+import { formatEUR } from '../lib/price';
 
 const title = 'Stanovi na prodaju Biograd na Moru · Novogradnja zgrada B | MP Premium';
 const description = `Novogradnja u Biogradu na Moru: stanovi na prodaju u zgradi B, ${site.buildingB.address.split(',')[0]}, ${formatEUR(site.pricing.pricePerM2)}/m², privatni vrtovi, dodatni WC, 2 parkirna mjesta, 10 minuta od plaže Soline.`;
-const statusLabel = { slobodno: 'Slobodno', rezervirano: 'Rezervirano', prodano: 'Prodano' } as const;
-const sideLabel = { zapad: 'Zapad', istok: 'Istok' } as const;
-const deadline = deadlineLabel(site.pricing.discountDeadline);
-const mailtoFor = (unit: string) =>
-  `mailto:${site.contact.email}?subject=${encodeURIComponent(`Upit za ${unit} – zgrada B, Biograd`)}`;
 ---
 
 <Base title={title} description={description}>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="tag" data-free-count={freeCount}>
-          {freeCount > 0 ? `Zgrada B · ${remainingPhrase(freeCount)}` : 'Zgrada B · svi stanovi su prodani'}
-        </p>
-        <h1>Živite ondje gdje drugi ljetuju.</h1>
-        <p class="lead">
-          Novogradnja u Biogradu na Moru, desetak minuta hoda od plaže Soline. Zgrada B, izravno od
-          investitora.
-        </p>
-        <ul class="facts" aria-label="Ukratko">
-          <li><strong>{formatEUR(site.pricing.pricePerM2)}/m²</strong><span>cijena, PDV uključen</span></li>
-          <li><strong>{freePhrase(freeCount)}</strong><span>u zgradi B</span></li>
-          {lowestFreePrice !== null && <li><strong>od {formatEUR(lowestFreePrice)}</strong><span>najpovoljniji slobodan stan</span></li>}
-          <li><strong>{moveInLabel(site.buildingB.moveIn)}</strong><span>useljenje</span></li>
-        </ul>
-        <p class="cta-row">
-          <a class="btn btn-primary" href="#zgrada-b">Pogledajte stanove u zgradi B</a>
-          <a class="btn btn-ghost" href={telHref}>Nazovite nas</a>
-        </p>
-      </div>
-      <figure class="hero-photo">
-        <img src="/img/zgrada-a.webp" alt="Zgrada A u Biogradu na Moru, dovršena i useljena; zgrada B gradi se odmah iza nje" width="1215" height="912" fetchpriority="high" />
-        <figcaption>Zgrada A danas · stvarna fotografija</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="trust" aria-labelledby="trust-h">
-    <div class="wrap">
-      <h2 id="trust-h" class="eyebrow">Zašto kupci vjeruju</h2>
-      <ul class="trust-list">
-        <li>Energetski razred {site.buildingB.energyClass}</li>
-        <li>Masivna gradnja: opeka i beton</li>
-        <li>Izravno od investitora, bez agencije</li>
-        <li>PDV uključen, bez poreza na promet nekretnina</li>
-        <li>2 parkirna mjesta uz svaki stan</li>
-        {buildingASoldOut && <li>Zgrada A rasprodana i useljena</li>}
-      </ul>
-    </div>
-  </section>
-
-  <section id="zgrada-b" class="section band" aria-labelledby="zb-h">
-    <div class="wrap">
-      <h2 id="zb-h">Zgrada B · stanovi</h2>
-      <p class="lead">Isti stanovi kao u zgradi A, s jednom razlikom: svaki ima dodatni, zaseban WC.</p>
-
-      <div class="table-scroll">
-        <table>
-          <caption class="sr-only">Stanovi u zgradi B</caption>
-          <thead>
-            <tr>
-              <th scope="col">Stan</th>
-              <th scope="col">Etaža</th>
-              <th scope="col">Strana</th>
-              <th scope="col" class="num">Površina</th>
-              <th scope="col" class="num">Cijena</th>
-              <th scope="col">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {buildingBUnits.map((u) => (
-              <tr data-unit-row={u.unit} data-status={u.status}>
-                <th scope="row">{u.unit}</th>
-                <td>{u.floorLabel}</td>
-                <td>{sideLabel[u.side]}</td>
-                <td class="num">{formatM2(u.area)}</td>
-                <td class="num" data-price>{u.status === 'prodano' ? '' : formatEUR(price(u.area, site))}</td>
-                <td><span class={`pill ${u.status}`}>{statusLabel[u.status]}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="note">
-        Cijena je {formatEUR(site.pricing.pricePerM2)} po m², PDV je uključen. Kupac ne plaća porez na promet
-        nekretnina. Stanovi se prodaju nenamješteni.
-      </p>
-
-      <div class="cards">
-        {freeUnits.map((u) => (
-          <article class="card" id={`stan-${u.unit.toLowerCase()}`} data-unit={u.unit}>
-            <div class="card-body">
-              <p class="card-meta">{u.floorLabel} · {sideLabel[u.side]} · {formatM2(u.area)}</p>
-              <h3>Stan {u.unit} <span class="pill slobodno">Slobodno</span></h3>
-              <p class="card-price" data-card-price>{formatEUR(price(u.area, site))}</p>
-              <p class="card-discount">
-                uz uplatu 50 % do {deadline}: <strong data-card-discount>{formatEUR(discountedPrice(u.area, site))}</strong>
-              </p>
-              {u.extraWC && <p class="highlight">Dodatni WC</p>}
-              <p>{u.description}</p>
-              <ul class="rooms">
-                {u.rooms.map((r) => <li><span>{r.name}</span><span>{formatM2(r.area)}</span></li>)}
-                {u.extraWC && <li><span>Dodatni WC</span><span>da</span></li>}
-              </ul>
-              <a class="btn btn-primary" href={mailtoFor(u.unit)}>Pošalji upit za {u.unit}</a>
-            </div>
-            {u.floorPlan && (
-              <a class="plan" href={u.floorPlan}>
-                <img src={u.floorPlan} alt={`Tlocrt stana ${u.unit}, ${u.floorLabel.toLowerCase()}, ${sideLabel[u.side].toLowerCase()}, ${formatM2(u.area)}`} width="750" height="1000" loading="lazy" />
-              </a>
-            )}
-          </article>
-        ))}
-      </div>
-      <p class="note">
-        Popust od {formatEUR(site.pricing.earlyDiscountPerM2)} po m² vrijedi uz uplatu 50 % cijene do {deadline}{" "}
-        Ostatak može i kreditom. Kupnja samo kreditom ide bez popusta, jer banka isplaćuje tek nakon uporabne dozvole.
-      </p>
-    </div>
-  </section>
-
-  <section id="zgrada-a" class="section" aria-labelledby="za-h">
-    <div class="wrap a-grid">
-      <div>
-        <h2 id="za-h">Zgrada A · rasprodana</h2>
-        <p>
-          {buildingASoldOut
-            ? `Prva zgrada projekta je gotova, a svih ${buildingAUnits.length} stanova je prodano i useljeno.`
-            : 'Prva zgrada projekta je gotova.'}{' '}
-          Zgrada B nalazi se odmah iza nje, na istoj parceli, s istom kvalitetom gradnje.
-        </p>
-        <ul class="a-units">
-          {buildingAUnits.map((u) => <li><span>{u.unit}</span><span class={`pill ${u.status}`}>{statusLabel[u.status]}</span></li>)}
-        </ul>
-      </div>
-      <figure>
-        <img src="/img/zgrada-a-zapad.webp" alt="Zapadno pročelje zgrade A" width="1125" height="1500" loading="lazy" />
-        <figcaption>Zgrada A · stvarna fotografija</figcaption>
-      </figure>
-    </div>
-  </section>
-
+  <Hero />
+  <Trust />
+  <Project />
+  <BuildingB />
+  <BuildingA />
+  <Gallery />
+  <Quality />
+  <WhyBiograd />
+  <Location />
+  <Faq />
   <Contact />
+  <Chat slot="after" />
 </Base>

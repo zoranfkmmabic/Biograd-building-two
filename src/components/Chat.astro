@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import { faq, site } from '../data';
+
+// Podaci za chat nastaju pri izgradnji iz faq.json (nije izvršni kod, pa je dopušten uz strogi CSP).
+const data = {
+  faq: faq.map((f) => ({ q: f.question, k: f.keywords, a: f.answer })),
+  contact: { phone: site.contact.phone, email: site.contact.email, whatsapp: site.contact.whatsapp },
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<button class="chatbtn" id="chatbtn" type="button" aria-expanded="false" aria-controls="chat">
+  <Icon name="chat" /><span>Pitajte nas</span>
+</button>
+<div class="chat" id="chat" role="dialog" aria-label="Pitanja o stanovima" hidden>
+  <div class="chathead">
+    <div><b>MP Premium</b><span>Odgovori o stanovima u zgradi B</span></div>
+    <button type="button" id="chatx" aria-label="Zatvori chat"><Icon name="close" /></button>
+  </div>
+  <div class="chatlog" id="chatlog" role="log" aria-live="polite"></div>
+  <div class="chatsug" id="chatsug"></div>
+  <form class="chatin" id="chatin">
+    <input id="chatq" placeholder="Upišite pitanje…" autocomplete="off" aria-label="Vaše pitanje" />
+    <button type="submit" aria-label="Pošalji"><Icon name="send" /></button>
+  </form>
+</div>
+<script is:inline type="application/json" id="chat-data" set:html={json} />
+<script>
+  import '../scripts/chat';
+</script>

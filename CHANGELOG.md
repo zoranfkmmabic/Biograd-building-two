@@ -6,7 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-- Phase 2: full design (planned)
+### Phase 2: full design
+
+#### Added
+
+- Full Croatian home page built from Astro components (`src/components`): sticky nav (responsive, hamburger below 1360 px, theme toggle remembered in localStorage), hero, trust strip, Projekt (SVG site plan: A south, B north, east entrance, north parking, west olive grove), Zgrada B (lazy 3D island, server-rendered 2D facade fallback, detail panels, units table, free-unit cards with floor plans, dated construction photos), Zgrada A, gallery (scroll-snap carousel and accessible lightbox), quality (9 cards), Zašto Biograd (with Wikimedia credits), Lokacija (globe-to-plot map, travel card), FAQ accordion, contact form (mailto for now), FAQ chat widget, mobile bottom bar, footer.
+- One selection shared by 3D, facade, table, cards and contact form (`window.ZB` bridge).
+- New data files `quality.json`, `biograd.json`, `location.json`, `construction.json` (validated by zod); `site.json` gets `buildingA` coordinates.
+- Map: MapLibre GL from npm (dynamic import near the viewport), OpenFreeMap liberty style, globe projection, replay button, cooperative gestures. No satellite layer (decision #24).
+- Photos moved to `src/assets/img` and served through `astro:assets` (AVIF and WebP, responsive, lazy except the hero).
+- Site tests: every section id, gallery caption types, no Esri/arcgisonline, no award wording, 12 FAQ entries, 3D fallback SVG, chat data block, exact discount date.
+
+#### Changed
+
+- Owner-confirmed facts: discount deadline shown as "do 31. siječnja 2027." (from data); plot location is Building B at 43.93278, 15.46386 (Building A at Put Grande 77), so the "approximate pin" note is no longer shown.
+- `public/js/zgrada3d.js` replaced with the approved final 3D (realism and full roofs); `public/js/karta.js` removed (replaced by the bundled map script).
+- CSP in `public/_headers`: `https://tiles.openfreemap.org` added to `img-src` and `connect-src`, `blob:` added to `img-src`, new `worker-src 'self' blob:` (MapLibre). Still no inline scripts or styles.
+- Astro `vite.build.assetsInlineLimit: 0` so page scripts are always external files.
 
 ## [0.1.0] — 2026-11-29 (live: https://mp-premium-biograd.mp-premium.workers.dev)
 

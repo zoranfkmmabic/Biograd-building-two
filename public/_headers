@@ -1,8 +1,9 @@
 # Sigurnosna zaglavlja (Cloudflare Workers Static Assets).
 # CSP: stilovi su u zasebnoj datoteci (astro.config.mjs: inlineStylesheets "never"), pa NE treba 'unsafe-inline'.
-# Kasnije faze moraju proširiti CSP (Turnstile, karta, 3D) uz najuže moguće izvore.
+# Faza 2: karta (MapLibre) treba tiles.openfreemap.org (stil, pločice, fontovi, sprite) u connect-src i img-src te radnika iz blob:.
+# Three.js (3D) ne treba ništa dodatno (tekstura se crta lokalno). Kasnije faze (Turnstile) proširuju CSP uz najuže moguće izvore.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -16,4 +17,4 @@
   Cache-Control: public, max-age=2592000
 
 /js/*
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

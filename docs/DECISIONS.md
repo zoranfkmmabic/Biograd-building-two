@@ -2,6 +2,13 @@
 
 Every decision the owner makes is recorded here, newest first.
 
+## 2026-11-29 — Round 2a (confirmed facts)
+
+| # | Question | Decision |
+|---|---|---|
+| 29 | Discount deadline | **31 January 2027** confirmed by owner. Shown as "do 31. siječnja 2027." from data. |
+| 30 | Plot location | Building A = **Put Grande 77** (owner). Pin from the owner's old-site map: A 43.93256, 15.46386; B ~24 m north: 43.93278, 15.46386. Replaces the approximate pin (decision 23). |
+
 ## 2026-11-29 — Release 0.1.0 (Phases 0–1 live)
 
 | # | Question | Decision |

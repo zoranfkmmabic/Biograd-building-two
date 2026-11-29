@@ -14,7 +14,7 @@
       "parkir",
       "garaž"
     ],
-    "answer": "Cijena je 4.000 €/m² za sve stanove u zgradi B. Slobodni stanovi koštaju od 255.280 € (S4 i S6) do 262.200 € (S5). U cijenu su uključena 2 parkirna mjesta, klima-uređaj u svakoj prostoriji i potpuno opremljena kupaonica te dodatni WC."
+    "answer": "Cijena je 4.000 €/m² za sve stanove u zgradi B. Slobodni stanovi koštaju od 255.280 € (S4 i S6) do 262.200 € (S5). U cijenu su uključena 2 parkirna mjesta, klima-uređaj u svakoj prostoriji i potpuno opremljena kupaonica te dodatni WC."
   },
   {
     "question": "Koji su stanovi još slobodni?",
@@ -24,7 +24,7 @@
       "prodan",
       "ostal"
     ],
-    "answer": "U zgradi B slobodni su S4 (1. kat, istok, 63,82 m²), S5 (2. kat, zapad, 65,55 m²) i S6 (2. kat, istok, 63,82 m²). Prizemlje i zapadni stan na 1. katu su prodani."
+    "answer": "U zgradi B slobodni su S4 (1. kat, istok, 63,82 m²), S5 (2. kat, zapad, 65,55 m²) i S6 (2. kat, istok, 63,82 m²). Prizemlje i zapadni stan na 1. katu su prodani."
   },
   {
     "question": "Kada je useljenje?",
@@ -53,7 +53,7 @@
       "popust",
       "akcij"
     ],
-    "answer": "Ako uplatite 50 % cijene odmah, a najkasnije do siječnja 2027., dobivate popust od 200 € po m². Ostatak plaćate prema dogovoru, a može i stambenim kreditom. Stan kupujete izravno od investitora, bez agencije."
+    "answer": "Ako uplatite 50 % cijene odmah, a najkasnije do 31. siječnja 2027., dobivate popust od 200 € po m². Ostatak plaćate prema dogovoru, a može i stambenim kreditom. Stan kupujete izravno od investitora, bez agencije."
   },
   {
     "question": "Mogu li kupiti stan kreditom?",
@@ -63,7 +63,7 @@
       "banke",
       "stambeni"
     ],
-    "answer": "Da. Banka isplaćuje kredit tek nakon izdavanja uporabne dozvole, pa se kod kupnje isključivo kreditom popust ne odobrava. Popust od 200 € po m² ipak možete dobiti ako 50 % cijene uplatite odmah, a ostatak financirate kreditom."
+    "answer": "Da. Banka isplaćuje kredit tek nakon izdavanja uporabne dozvole, pa se kod kupnje isključivo kreditom popust ne odobrava. Popust od 200 € po m² ipak možete dobiti ako 50 % cijene uplatite odmah, a ostatak financirate kreditom."
   },
   {
     "question": "Je li PDV uključen i koji su porezi?",
@@ -75,7 +75,7 @@
       "javni bilježnik",
       "biljeznik"
     ],
-    "answer": "PDV je uključen u cijenu. Budući da stan kupujete od tvrtke, ne plaćate porez na promet nekretnina. Prodaja ide izravno od investitora, bez agencije, pa uštedite i oko 2 % provizije."
+    "answer": "PDV je uključen u cijenu. Budući da stan kupujete od tvrtke, ne plaćate porez na promet nekretnina. Prodaja ide izravno od investitora, bez agencije, pa uštedite i oko 2 % provizije."
   },
   {
     "question": "Mogu li stranci kupiti stan?",
@@ -148,7 +148,7 @@
       "direktno",
       "izravno"
     ],
-    "answer": "Ne. Stanove prodajemo izravno, bez agencije, pa kupac uštedi oko 2 % provizije."
+    "answer": "Ne. Stanove prodajemo izravno, bez agencije, pa kupac uštedi oko 2 % provizije."
   },
   {
     "question": "Mogu li pogledati stan uživo?",

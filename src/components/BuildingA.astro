@@ -1,0 +1,52 @@
+---
+import Photo from './Photo.astro';
+import { buildingAUnits } from '../data';
+import { formatM2 } from '../lib/price';
+import { telHref } from '../lib/building';
+import { site } from '../data';
+
+const label = { slobodno: 'Slobodno', rezervirano: 'Rezervirano', prodano: 'Prodano' } as const;
+const pill = { slobodno: 'ok', rezervirano: 'q', prodano: 'no' } as const;
+---
+
+<section class="band ba" id="zgrada-a" aria-labelledby="za-h">
+  <div class="wrap grid">
+    <div data-reveal>
+      <span class="tag tag-ghost">Zgrada A · rasprodana</span>
+      <h2 id="za-h">Prva zgrada je gotova. Druga će biti još ljepša.</h2>
+      <p class="lead">
+        Prva zgrada projekta stoji u mirnom, stambenom dijelu Biograda na Moru. Dovršena je i rasprodana, a njezina
+        izvedba pokazuje kakvu kvalitetu gradimo i u zgradi B.
+      </p>
+      <p>
+        Stanovi u prizemlju imaju terase s izlazom na privatni vrt, a cijela je parcela ograđena zidom i ogradom. Zgrada B
+        gradi se po istom projektu i svakom stanu dodaje još i zaseban WC.
+      </p>
+      <ul class="alist" aria-label="Stanovi u zgradi A">
+        {buildingAUnits.map((u) => (
+          <li>
+            <b>{u.unit}</b>
+            <span>{u.floorLabel} · {formatM2(u.area)}</span>
+            <span class={`pill ${pill[u.status]}`}>{label[u.status]}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="invite">
+        Želite vidjeti kako izgleda uživo? Zgrada A je dovršena, pa možete razgledati točno ono što kupujete.
+        <a href="#kontakt">Dogovorite razgled</a> ili nazovite <a href={telHref}>{site.contact.phone}</a>.
+      </p>
+    </div>
+    <figure class="photo" data-reveal>
+      <div class="photo-box">
+        <Photo
+          file="/img/zgrada-a-2.webp"
+          alt="Završena zgrada A, stvarna fotografija; desno u pozadini vidi se gradilište zgrade B"
+          sizes="(min-width: 60rem) 600px, 92vw"
+          widths={[480, 800, 1182]}
+        />
+        <span class="pin" aria-hidden="true"><i></i>Ovdje raste zgrada B</span>
+      </div>
+      <figcaption>Stvarna fotografija završene zgrade A. Desno u pozadini vidi se gradilište zgrade B, odmah iza prve.</figcaption>
+    </figure>
+  </div>
+</section>

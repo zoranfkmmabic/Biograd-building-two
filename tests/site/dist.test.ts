@@ -131,7 +131,8 @@ describe('stranice i sadržaj (Faza 1)', () => {
     const htmlFiles = walk(DIST).filter((f) => f.endsWith('.html'));
     for (const f of htmlFiles) {
       const html = readFileSync(f, 'utf8');
-      expect(html, relative(DIST, f)).not.toMatch(/<script\b(?![^>]*\bsrc=)/i);
+      // podatkovni blokovi (JSON) nisu izvršni kod pa ih CSP dopušta
+      expect(html, relative(DIST, f)).not.toMatch(/<script\b(?![^>]*(?:\bsrc=|type="application\/(?:ld\+)?json"))/i);
       expect(html, relative(DIST, f)).not.toMatch(/<style\b/i);
       expect(html, relative(DIST, f)).not.toMatch(/\sstyle\s*=/i);
     }

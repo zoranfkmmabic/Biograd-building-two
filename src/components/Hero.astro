@@ -1,0 +1,39 @@
+---
+import Photo from './Photo.astro';
+import { site } from '../data';
+import { formatEUR } from '../lib/price';
+import { freeCount, freePhrase, lowestFreePrice, moveInLabel, remainingPhrase, telHref } from '../lib/building';
+---
+
+<section class="hero" aria-labelledby="hero-h">
+  <Photo
+    file="/img/zgrada-a.webp"
+    alt="Završena zgrada A na Putu Grande, kutni pogled; zgrada B gradi se odmah iza nje"
+    sizes="100vw"
+    widths={[640, 960, 1215]}
+    eager
+    quality={70}
+  />
+  <span class="cap">Zgrada A danas · stvarna fotografija</span>
+  <div class="hero-in" data-reveal>
+    <p class="tag tag-sea" data-free-count={freeCount}>
+      {freeCount > 0 ? `Zgrada B · ${remainingPhrase(freeCount)}` : 'Zgrada B · svi stanovi su prodani'}
+    </p>
+    <h1 id="hero-h">Živite ondje gdje drugi ljetuju.</h1>
+    <p class="hero-lead">
+      Novogradnja u Biogradu na Moru: stanovi na prodaju u zgradi B, izravno od investitora. Svaki stan ima natkrivenu
+      terasu, dodatni WC i dva parkirna mjesta, a do plaže Soline i centra grada ima desetak minuta hoda. Prva zgrada je
+      dovršena, pa uživo vidite što kupujete.
+    </p>
+    <p class="cta-row">
+      <a class="btn btn-sea" href="#zgrada-b">Pogledajte stanove u zgradi B</a>
+      <a class="btn btn-ghost-light" href={telHref}>Nazovite nas</a>
+    </p>
+    <ul class="facts" aria-label="Ukratko">
+      <li><b>{formatEUR(site.pricing.pricePerM2)}/m²</b><span>cijena, PDV uključen</span></li>
+      <li><b>{freePhrase(freeCount)}</b><span>u zgradi B</span></li>
+      {lowestFreePrice !== null && <li><b>od {formatEUR(lowestFreePrice)}</b><span>najpovoljniji slobodan stan</span></li>}
+      <li><b>{moveInLabel(site.buildingB.moveIn)}</b><span>useljenje u zgradu B</span></li>
+    </ul>
+  </div>
+</section>

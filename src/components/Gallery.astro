@@ -1,0 +1,79 @@
+---
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { gallery } from '../data';
+import { asset } from '../lib/images';
+
+const shortCaption = (c: string) => c.replace(/,? stvarna fotografija$/i, '');
+const items = await Promise.all(
+  gallery.map(async (g, i) => {
+    const full = await getImage({ src: asset(g.file), width: 1600, format: 'webp', quality: 80 });
+    return { ...g, i, full: full.src, cap: shortCaption(g.caption) };
+  }),
+);
+const typeClass = (t: string) => (t === 'stvarna fotografija' ? 'real' : t === 'vizualizacija' ? 'viz' : 'wiki');
+---
+
+<section class="band soft" id="galerija" aria-labelledby="gal-h">
+  <div class="wrap">
+    <div data-reveal>
+      <h2 id="gal-h">Eksterijer i interijer</h2>
+      <p class="lead">
+        Stvarne fotografije i vizualizacije, svaka je slika jasno označena. Interijeri na vizualizacijama prijedlog su
+        uređenja: stanovi se prodaju nenamješteni, a uređenje po sustavu „ključ u ruke“ nudimo po dogovoru.
+      </p>
+    </div>
+    <div class="galwrap">
+      <div class="gal" id="gal" tabindex="0" role="region" aria-label="Galerija slika, vodoravno listanje">
+        {items.map((g) => (
+          <figure>
+            <button
+              type="button"
+              class="gal-open"
+              data-gal-index={g.i}
+              data-full={g.full}
+              data-alt={g.caption}
+              data-cap={g.cap}
+              data-type={g.type}
+              data-credit={g.credit}
+              data-license={g.license}
+              aria-label={`Povećaj sliku: ${g.cap} (${g.type})`}
+            >
+              <Photo
+                file={g.file}
+                alt={g.caption}
+                sizes="(min-width: 50rem) 540px, 82vw"
+                widths={[400, 800, 1200]}
+                eager={g.i === 0}
+              />
+            </button>
+            <figcaption>
+              <span class={`gtype ${typeClass(g.type)}`}>{g.type}</span>
+              {g.cap}
+              {g.credit && <small class="gcredit">Autori fotografija Biograda: {g.credit}</small>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="galnav">
+        <button type="button" id="gal-prev" aria-label="Prethodna slika"><Icon name="left" /></button>
+        <button type="button" id="gal-next" aria-label="Sljedeća slika"><Icon name="right" /></button>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="lb" id="lb" aria-label="Povećana slika" aria-modal="true">
+    <div class="lb-inner">
+      <button type="button" class="lb-close" id="lb-close" aria-label="Zatvori (Esc)"><Icon name="close" /></button>
+      <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Prethodna slika"><Icon name="left" /></button>
+      <img id="lb-img" alt="Povećana slika" />
+      <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Sljedeća slika"><Icon name="right" /></button>
+      <p class="lb-cap" id="lb-cap" aria-live="polite"></p>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  import '../scripts/gallery';
+</script>

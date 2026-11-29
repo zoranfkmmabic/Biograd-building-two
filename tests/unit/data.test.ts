@@ -54,7 +54,8 @@ describe('podaci', () => {
     allowed.add(formatEUR(site.pricing.pricePerM2));
     allowed.add(formatEUR(site.pricing.earlyDiscountPerM2));
     const text = faqJson.map((f) => f.answer).join(' ');
-    const mentioned = text.match(/\d{1,3}(?:\.\d{3})* €/g) ?? [];
+    const mentioned = text.match(/\d{1,3}(?:\.\d{3})*[  ]€/g) ?? [];
+    expect(mentioned.length).toBeGreaterThan(0);
     for (const m of mentioned) expect(allowed, `FAQ spominje ${m}`).toContain(m.replace(' ', ' '));
     expect(text).not.toMatch(/1\. mjesto/);
   });

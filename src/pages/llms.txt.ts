@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { buildingAUnits, buildingBUnits, site } from '../data';
 import { formatEUR, formatM2, price } from '../lib/price';
 import { SITE_URL } from '../config';
+import { deadlineLabel } from '../lib/building';
 
 // llms.txt se generira iz podataka pri buildu, pa cijene i statusi nikad ne odstupaju od units.json.
 export const GET: APIRoute = () => {
@@ -28,7 +29,7 @@ Slobodnih stanova: ${free.length} od ${buildingBUnits.length}.
 ## Uvjeti kupnje
 - Useljenje: studeni 2027.
 - PDV je uključen u cijenu; kupac ne plaća porez na promet nekretnina (kupnja od tvrtke).
-- Popust ${formatEUR(site.pricing.earlyDiscountPerM2)} po m² uz uplatu 50 % cijene do siječnja 2027.; ostatak može i kreditom.
+- Popust ${formatEUR(site.pricing.earlyDiscountPerM2)} po m² uz uplatu 50 % cijene do ${deadlineLabel(site.pricing.discountDeadline, site.pricing.discountDeadlineConfirmed)}; ostatak može i kreditom.
 - Kupnja samo kreditom je moguća, ali bez popusta (banka isplaćuje nakon uporabne dozvole).
 - Prodaja izravno od investitora, bez agencije (ušteda oko 2 %).
 - Stan se može iznajmljivati turistima.

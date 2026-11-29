@@ -1,0 +1,9 @@
+{
+  "dateLabel": "studeni 2026.",
+  "dateIso": "2026-11",
+  "photos": [
+    { "file": "/img/gradiliste-jug.webp", "alt": "Gradilište zgrade B s južne strane: prizemlje izliveno i ozidano, armatura za ploču prvog kata", "caption": "Pogled s juga: prizemlje i kutne lođe" },
+    { "file": "/img/gradiliste-istok.webp", "alt": "Gradilište zgrade B s istočne strane, gdje će biti ulaz", "caption": "Istočna strana, ovdje će biti ulaz" },
+    { "file": "/img/gradiliste-sjever.webp", "alt": "Pogled sa sjevera: temelji zgrade B lijevo, završena zgrada A u pozadini", "caption": "Sa sjevera: zgrada B lijevo, zgrada A u pozadini" }
+  ]
+}

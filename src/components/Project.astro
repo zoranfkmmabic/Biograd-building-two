@@ -1,0 +1,92 @@
+---
+import { site } from '../data';
+import { formatEUR } from '../lib/price';
+import { buildingAUnits } from '../data';
+import { freeCount, freePhrase } from '../lib/building';
+
+const street = site.buildingB.address.split(',')[0];
+const freeText = freePhrase(freeCount);
+---
+
+<section class="band" id="projekt" aria-labelledby="projekt-h">
+  <div class="wrap two">
+    <div data-reveal>
+      <h2 id="projekt-h">Dvije zgrade, jedan projekt.</h2>
+      <p class="lead">
+        Moderan dizajn, dalmatinski arhitektonski izraz i vrhunska kvaliteta izrade spojeni su u mirnom stambenom dijelu
+        Biograda na Moru.
+      </p>
+      <p>
+        Zgrada A je dovršena i rasprodana, a pokazuje točno ono što kupujete. Zgrada B nastaje neposredno iza
+        nje kao njezin blizanac: prizemlje i dva kata, šest stanova, ograđena parcela i po dva parkirna mjesta za svaki
+        stan. Zgrada B ima svoju adresu, <b>{street}</b>, a ulaz se nalazi s istočne strane.
+      </p>
+      <div class="pcards">
+        <a class="pcard hot" href="#zgrada-b">
+          <span class="k">B</span>
+          <div>
+            <h3>Zgrada B · nova</h3>
+            <p>{site.buildingB.address.split(',')[0]}. U izgradnji. {formatEUR(site.pricing.pricePerM2)}/m², {freeText}, dodatni WC u svakom stanu. Ulaz s istočne strane.</p>
+          </div>
+        </a>
+        <a class="pcard" href="#zgrada-a">
+          <span class="k">A</span>
+          <div>
+            <h3>Zgrada A · rasprodana</h3>
+            <p>{site.buildingA.address.replace(/ \d+$/, '')}. Prvi dio projekta je dovršen, svih {buildingAUnits.length === 6 ? 'šest' : buildingAUnits.length} stanova je prodano.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="plan" data-reveal>
+      <svg viewBox="0 0 520 520" role="img" aria-label="Shematski prikaz parcele: zgrada A na jugu, zgrada B iza nje na sjeveru, parking sjeverno od zgrade B, maslinik na zapadu, ulaz u zgradu B s istoka">
+        <defs>
+          <pattern id="gr" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#7fbf8f" opacity=".5" /></pattern>
+        </defs>
+        <rect x="40" y="16" width="400" height="434" rx="18" fill="url(#gr)" stroke="#9fb3b4" stroke-width="3" stroke-dasharray="6 6" />
+        <!-- parking (sjever) -->
+        <rect x="100" y="28" width="264" height="46" rx="6" fill="#8d999b" opacity=".55" />
+        <path d="M130 34v34M168 34v34M206 34v34M244 34v34M282 34v34M320 34v34M358 34v34" stroke="#fff" stroke-width="2" />
+        <text x="232" y="56" text-anchor="middle" font-family="Inter Variable, Inter, sans-serif" font-size="12" font-weight="700" fill="#fff">PARKING</text>
+        <!-- maslinik (zapad) -->
+        <g fill="#6b8f5a" stroke="#4d6d3f" stroke-width="1.5">
+          <circle cx="58" cy="118" r="9" /><circle cx="82" cy="118" r="9" />
+          <circle cx="58" cy="156" r="9" /><circle cx="82" cy="156" r="9" />
+          <circle cx="58" cy="194" r="9" /><circle cx="82" cy="194" r="9" />
+          <circle cx="58" cy="232" r="9" /><circle cx="82" cy="232" r="9" />
+          <circle cx="58" cy="270" r="9" /><circle cx="82" cy="270" r="9" />
+          <circle cx="58" cy="308" r="9" /><circle cx="82" cy="308" r="9" />
+          <circle cx="58" cy="346" r="9" /><circle cx="82" cy="346" r="9" />
+          <circle cx="58" cy="384" r="9" /><circle cx="82" cy="384" r="9" />
+        </g>
+        <text x="70" y="418" text-anchor="middle" font-family="Inter Variable, Inter, sans-serif" font-size="11" font-weight="700" fill="currentColor">maslinik</text>
+        <rect x="0" y="466" width="520" height="54" fill="#53666a" opacity=".35" />
+        <text x="260" y="499" text-anchor="middle" font-size="15" fill="currentColor" font-family="Inter Variable, Inter, sans-serif" font-weight="600">{site.buildingA.address.replace(/ \d+$/, '')}</text>
+        <g>
+          <rect x="102" y="92" width="260" height="140" rx="10" fill="#0b4a55" />
+          <rect x="102" y="220" width="260" height="12" rx="4" fill="#07363e" />
+          <text x="232" y="154" text-anchor="middle" font-family="Inter Variable, Inter, sans-serif" font-size="34" fill="#fff" font-weight="700">Zgrada B</text>
+          <text x="232" y="180" text-anchor="middle" font-family="Inter Variable, Inter, sans-serif" font-size="14" fill="#bfe7e3">nova · u izgradnji</text>
+        </g>
+        <g>
+          <rect x="102" y="272" width="260" height="140" rx="10" fill="#ffffff" stroke="#9fb3b4" />
+          <rect x="102" y="400" width="260" height="12" rx="4" fill="#dbe5e4" />
+          <text x="232" y="338" text-anchor="middle" font-family="Inter Variable, Inter, sans-serif" font-size="30" fill="#0f2126" font-weight="700">Zgrada A</text>
+          <text x="232" y="364" text-anchor="middle" font-family="Inter Variable, Inter, sans-serif" font-size="14" fill="#53666a">rasprodana</text>
+        </g>
+        <path d="M480 162 H378" stroke="#17b0a7" stroke-width="5" stroke-linecap="round" />
+        <path d="M392 150 L372 162 L392 174" fill="none" stroke="#17b0a7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="472" y="134" text-anchor="end" font-family="Inter Variable, Inter, sans-serif" font-size="14" font-weight="700" fill="#0a6b64">ulaz B</text>
+        <text x="472" y="150" text-anchor="end" font-family="Inter Variable, Inter, sans-serif" font-size="11" fill="#0a6b64">K. Ćosića 1</text>
+        <g transform="translate(476 52)">
+          <circle r="24" fill="none" stroke="#9fb3b4" />
+          <path d="M0-18 L6 4 L0 0 L-6 4Z" fill="#d2453b" />
+          <text y="-28" text-anchor="middle" font-size="13" font-family="Inter Variable, Inter, sans-serif" font-weight="700" fill="currentColor">S</text>
+          <text x="34" y="5" font-size="13" font-family="Inter Variable, Inter, sans-serif" font-weight="700" fill="currentColor">I</text>
+          <text x="-34" y="5" text-anchor="end" font-size="13" font-family="Inter Variable, Inter, sans-serif" font-weight="700" fill="currentColor">Z</text>
+        </g>
+      </svg>
+      <p class="plan-note">Shematski prikaz, nije u mjerilu. Oko cijele parcele je zid.</p>
+    </div>
+  </div>
+</section>

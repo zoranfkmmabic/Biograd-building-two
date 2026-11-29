@@ -1,25 +1,92 @@
 ---
+import Icon from './Icon.astro';
 import { site } from '../data';
-import { telHref } from '../lib/building';
+import { freeUnits, telHref } from '../lib/building';
+import { formatEUR, price } from '../lib/price';
 
 interface Props { lang?: 'hr' | 'en' | 'de' }
 const { lang = 'hr' } = Astro.props;
 const t = {
-  hr: { h: 'Kontakt', lead: 'Stanove prodajemo izravno, bez agencije. Javite nam se i dogovorite razgledavanje ili video poziv.', note: 'Na upite odgovaramo na hrvatskom i engleskom jeziku.', phone: 'Telefon', mail: 'E-pošta' },
+  hr: { h: 'Zainteresirani za stan u zgradi B?', lead: 'Javite nam se e-poštom ili telefonom. Rado ćemo vam uživo pokazati završenu zgradu A ili organizirati video razgled.', note: 'Na upite odgovaramo na hrvatskom i engleskom jeziku.', phone: 'Telefon', mail: 'E-pošta' },
   en: { h: 'Contact', lead: 'We sell directly, with no agency.', note: 'We answer inquiries in Croatian and English.', phone: 'Phone', mail: 'Email' },
   de: { h: 'Kontakt', lead: 'Wir verkaufen direkt, ohne Makler.', note: 'Wir antworten gerne auf Englisch oder Kroatisch.', phone: 'Telefon', mail: 'E-Mail' },
 }[lang];
+const wa = `https://wa.me/${site.contact.whatsapp}`;
 ---
 
-<section id="kontakt" class="section" aria-labelledby="kontakt-h">
-  <div class="wrap">
-    <h2 id="kontakt-h">{t.h}</h2>
-    <p class="lead">{t.lead}</p>
-    <ul class="contact-list">
-      <li><span>{t.phone}</span><a href={telHref}>{site.contact.phone}</a></li>
-      <li><span>{t.mail}</span><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
-      <li><span>WhatsApp</span><a href={`https://wa.me/${site.contact.whatsapp}`} rel="noopener">{site.contact.phone}</a></li>
-    </ul>
-    <p class="note">{t.note}</p>
-  </div>
-</section>
+{lang === 'hr' ? (
+  <section class="band contact" id="kontakt" aria-labelledby="kontakt-h">
+    <div class="wrap cgrid">
+      <div data-reveal>
+        <h2 id="kontakt-h">{t.h}</h2>
+        <p class="lead">{t.lead}</p>
+        <p class="clabel">{t.mail}</p>
+        <a class="cline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+        <p class="clabel">{t.phone}</p>
+        <a class="cline" href={telHref}>{site.contact.phone}</a>
+        <div class="cbtns">
+          <a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><Icon name="chat" />Video razgled preko WhatsAppa</a>
+          <a class="btn btn-outl" href={telHref}><Icon name="phone" />Nazovite</a>
+          <a class="btn btn-outl" href={`mailto:${site.contact.email}`}>Pošaljite e-poštu</a>
+        </div>
+        <p class="note">{t.note}</p>
+      </div>
+
+      <form id="frm" class="inquiry" data-email={site.contact.email} autocomplete="on">
+        <h3>Pošaljite upit</h3>
+        <label for="nm">Ime i prezime
+          <input id="nm" name="name" required autocomplete="name" />
+        </label>
+        <label for="ct">E-pošta ili telefon
+          <input id="ct" name="contact" required autocomplete="email" inputmode="email" />
+        </label>
+        <label for="pick">Stan koji vas zanima
+          <select id="pick" name="unit">
+            {freeUnits.map((u) => <option value={u.unit}>{u.unit} · {u.floorLabel} · {formatEUR(price(u.area, site))}</option>)}
+            <option value="">Nisam siguran</option>
+          </select>
+        </label>
+        <label for="tm">Kada vas najlakše nazvati?
+          <select id="tm" name="time">
+            <option value="">Svejedno</option>
+            <option value="ujutro">Ujutro</option>
+            <option value="poslijepodne">Poslijepodne</option>
+            <option value="navečer">Navečer</option>
+          </select>
+        </label>
+        <label for="msg">Poruka
+          <textarea id="msg" name="message" rows="4"></textarea>
+        </label>
+        <label class="check" for="va">
+          <input id="va" name="viewA" type="checkbox" />
+          <span>Želim razgledati zgradu A</span>
+        </label>
+        <label class="check" for="gdpr">
+          <input id="gdpr" name="consent" type="checkbox" required />
+          <span>Slažem se da MP Premium obrađuje moje podatke radi odgovora na upit (<a href="/privatnost/">Privatnost</a>).</span>
+        </label>
+        <button class="btn btn-sea" type="submit">Pripremi upit</button>
+        <div class="ok-msg" id="ok" hidden></div>
+        <noscript><p class="note">Za slanje upita bez JavaScripta pišite na {site.contact.email} ili nazovite {site.contact.phone}.</p></noscript>
+        <p class="note">Upit se priprema u vašem programu za e-poštu.</p>
+      </form>
+    </div>
+  </section>
+) : (
+  <section id="kontakt" class="section" aria-labelledby="kontakt-h">
+    <div class="wrap">
+      <h2 id="kontakt-h">{t.h}</h2>
+      <p class="lead">{t.lead}</p>
+      <ul class="contact-list">
+        <li><span>{t.phone}</span><a href={telHref}>{site.contact.phone}</a></li>
+        <li><span>{t.mail}</span><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
+        <li><span>WhatsApp</span><a href={wa} rel="noopener">{site.contact.phone}</a></li>
+      </ul>
+      <p class="note">{t.note}</p>
+    </div>
+  </section>
+)}
+
+<script>
+  import '../scripts/contact';
+</script>
