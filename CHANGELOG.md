@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Phase 2: full design (planned)
+
+## [0.1.0] — 2026-11-29 (live: https://mp-premium-biograd.mp-premium.workers.dev)
+
 ### Phase 1: first live page
 
 - Shared layout (`src/layouts/Base.astro`): head/SEO/Open Graph tags, skip-link, header with logo, section links, HR/EN/DE flags and phone button, footer with Impressum and Privatnost links, light/dark theme.
@@ -15,7 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `wrangler.jsonc`: `workers_dev`, `preview_urls` and `observability` enabled for Cloudflare Workers Builds.
 - Tests: free-unit count, card prices, no price on sold rows, page existence, noindex, no inline scripts/styles.
 
-## [Unreleased] — 0.1.0 Phase 0: project setup
+### Phase 0: project setup
 
 ### Added
 

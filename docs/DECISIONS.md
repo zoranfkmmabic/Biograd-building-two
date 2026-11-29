@@ -2,6 +2,15 @@
 
 Every decision the owner makes is recorded here, newest first.
 
+## 2026-11-29 — Release 0.1.0 (Phases 0–1 live)
+
+| # | Question | Decision |
+|---|---|---|
+| 25 | GitHub | Repo is **public**. `main` is protected: the `ci` check must pass, also for admins; no force-push. |
+| 26 | Cloudflare | Owner's Cloudflare account (free). Worker `mp-premium-biograd` connected via Workers Builds: build `npm run build`, deploy `npx wrangler deploy`, preview `npx wrangler preview` (needs `"previews": {}` in wrangler.jsonc). Every PR gets a preview link `https://<branch>-mp-premium-biograd.mp-premium.workers.dev`. |
+| 27 | Live address | Account subdomain changed from the owner's name to **mp-premium** (owner approved). Live: **https://mp-premium-biograd.mp-premium.workers.dev** until www.mp-premium.com. |
+| 28 | Dependabot | Ignore TypeScript ≥7 (unsupported by @astrojs/check) and @types/node above the Node 24 LTS line. |
+
 ## 2026-11-29 — Round 1g (realism + globe map)
 
 | # | Question | Decision |
