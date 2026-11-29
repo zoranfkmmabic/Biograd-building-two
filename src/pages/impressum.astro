@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data';
+import { telHref } from '../lib/building';
+---
+
+<Base path="/impressum/" noindex title="Impressum | MP Premium" description="Podaci o pružatelju usluge: MP PREMIUM REAL ESTATE d.o.o.">
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Impressum</h1>
+      <dl class="facts-list">
+        <dt>Tvrtka</dt><dd>{site.company.name}</dd>
+        <dt>OIB</dt><dd>{site.company.oib}</dd>
+        <dt>Sjedište</dt><dd>{site.company.address}</dd>
+        <dt>E-pošta</dt><dd><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd>
+        <dt>Telefon</dt><dd><a href={telHref}>{site.contact.phone}</a></dd>
+      </dl>
+      <p class="note">Nacrt — bit će dopunjeno (podaci o upisu u sudski registar i ostali zakonski podaci).</p>
+      <p><a href="/">Natrag na početnu stranicu</a></p>
+    </div>
+  </section>
+</Base>

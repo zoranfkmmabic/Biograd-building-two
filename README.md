@@ -6,7 +6,7 @@ Stanove prodaje izravno tvrtka **MP PREMIUM REAL ESTATE d.o.o.**, bez agencije.
 
 ## Trenutno stanje
 
-- **Faza 0 – u izradi.** Trenutno se postavlja sam projekt. Stranica još nije objavljena.
+- **Faza 1** – prva stranica spremna za objavu na Cloudflare Workers (pregledni link). Početna stranica je na hrvatskom; engleska i njemačka verzija su zasad rezervirana mjesta.
 - **Adresa stranice uživo:** uskoro.
 
 ## Poveznice

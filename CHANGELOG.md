@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Phase 1: first live page
+
+- Shared layout (`src/layouts/Base.astro`): head/SEO/Open Graph tags, skip-link, header with logo, section links, HR/EN/DE flags and phone button, footer with Impressum and Privatnost links, light/dark theme.
+- Croatian home page rebuilt on the layout: hero with computed free-unit count and prices, trust strip, Building B table and cards for free units (price, early-payment price, rooms, floor plan, inquiry link), Building A (sold out) and contact sections. Readable without JavaScript.
+- Placeholder pages `/en/` and `/de/` (noindex), friendly `404`, draft `/impressum/` and `/privatnost/` (noindex).
+- `sitemap.xml` and `robots.txt` generated at build from `SITE_URL`.
+- `wrangler.jsonc`: `workers_dev`, `preview_urls` and `observability` enabled for Cloudflare Workers Builds.
+- Tests: free-unit count, card prices, no price on sold rows, page existence, noindex, no inline scripts/styles.
+
 ## [Unreleased] — 0.1.0 Phase 0: project setup
 
 ### Added
