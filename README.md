@@ -6,7 +6,8 @@ Stanove prodaje izravno tvrtka **MP PREMIUM REAL ESTATE d.o.o.**, bez agencije.
 
 ## Trenutno stanje
 
-- **Faza 2** – potpuni dizajn početne stranice (hero, projekt, zgrada B s 3D prikazom i tablicom, zgrada A, galerija, kvaliteta, Biograd, karta, pitanja, kontakt, chat). Upit se zasad šalje kroz e-poštu (mailto); pravi obrazac dolazi u Fazi 3. Engleska i njemačka verzija ostaju rezervirana mjesta do Faze 4.
+- **Faza 3** – obrazac za upit stvarno radi: upit se sprema u bazu i stiže vlasniku e-poštom (vidi „Kako rade upiti” niže). Postavljanje: [SETUP_PHASE3.md](SETUP_PHASE3.md).
+- **Faza 2** – potpuni dizajn početne stranice (hero, projekt, zgrada B s 3D prikazom i tablicom, zgrada A, galerija, kvaliteta, Biograd, karta, pitanja, kontakt, chat). Engleska i njemačka verzija ostaju rezervirana mjesta do Faze 4.
 - **Faza 1** – prva stranica spremna za objavu na Cloudflare Workers (pregledni link). Početna stranica je na hrvatskom; engleska i njemačka verzija su zasad rezervirana mjesta.
 - **Adresa stranice uživo:** https://mp-premium-biograd.mp-premium.workers.dev (privremena, kasnije www.mp-premium.com).
 
@@ -48,6 +49,17 @@ Cijena svakog stana računa se sama: površina stana puta cijena po m². Zato mi
 
 Cijene stanova ručno ne upisujte nigdje drugdje. Iznos popusta za rano plaćanje nalazi se u istoj datoteci, u retku `"earlyDiscountPerM2"`.
 
+## Kako rade upiti (jednostavno)
+
+1. Kupac ispuni obrazac „Pošaljite upit” na stranici i označi privolu. Cloudflare Turnstile (nevidljiva zaštita od robota) provjerava da je kupac čovjek.
+2. Upit se **prvo spremi u bazu** (Cloudflare D1, tablica `leads`). Time se upit ne može izgubiti.
+3. Zatim se šalje **e-pošta vlasniku** (preko usluge Resend) s imenom, kontaktom, stanom, cijenom i porukom. Kad vlasnik klikne „Odgovori”, odgovor ide izravno kupcu.
+4. Ako e-pošta ne uspije, kupac svejedno vidi „Hvala!”, a upit ostaje u bazi. Greška se zapiše u zapisnik (Cloudflare > Workers > Logs).
+5. Kupcu se potvrda e-poštom šalje tek kad se uključi `SEND_BUYER_COPY` (potrebna potvrđena domena u Resendu).
+6. Zaštita: najviše 5 upita po uređaju u 10 minuta, skrivena „zamka” za robote, a IP adresa se ne sprema (samo nepovratni hash).
+
+Upite pregledavate u Cloudflareu: **Storage & databases > D1 > mp-premium-leads > Tables > leads**. Sve tajne (ključevi) postavljaju se u Cloudflareu, nikad u kodu. Korak po korak: [SETUP_PHASE3.md](SETUP_PHASE3.md).
+
 ## Kako se stranica objavljuje
 
 Svaka promjena prolazi iste korake:
@@ -70,14 +82,18 @@ npm run dev        # pokreće lokalni pregled stranice na računalu
 npm run build      # gradi objavljenu verziju stranice
 npm run check      # provjerava ispravnost koda i podataka
 npm test           # pokreće testove (uključujući testove cijena)
-npm run test:site  # provjerava gotovu stranicu (poveznice, slike)
+npm run test:site  # provjerava gotovu stranicu (poveznice, slike, obrazac, tajne)
+npm run deploy     # objava + migracije baze (ovo je naredba za deploy u Workers Builds)
+npm run cf:dev     # gradi i pokreće Worker lokalno (wrangler dev; treba .dev.vars prema .dev.vars.example)
 ```
 
 ### Struktura projekta
 
 ```
 src/data/      podaci: units.json (stanovi), site.json (cijena, kontakti, tvrtka), faq.json (pitanja i odgovori)
-src/pages/     stranice
+src/pages/     stranice; src/pages/api/inquiry.ts je jedini dio koji radi na zahtjev
+src/lib/inquiry/ logika upita (provjera, e-pošta, zaštita)
+migrations/    SQL migracije baze upita (D1)
 public/img/    fotografije i slike
 public/js/     JavaScript datoteke (skripte za stranicu)
 docs/          dokumentacija projekta

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { faq, gallery, site } from '../../src/data';
 import { GALLERY_TYPES } from '../../src/data/schema';
 
-const DIST = resolve(process.cwd(), 'dist');
+const DIST = resolve(process.cwd(), 'dist', 'client');
 const read = (rel: string) => readFileSync(join(DIST, rel), 'utf8');
 const walk = (dir: string): string[] =>
   readdirSync(dir).flatMap((n) => {

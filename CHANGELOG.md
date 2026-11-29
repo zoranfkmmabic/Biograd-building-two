@@ -6,7 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-- Phase 3: inquiry backend (planned)
+### Phase 3: inquiries that work
+
+#### Added
+
+- `POST /api/inquiry`: the only on-demand route (`export const prerender = false`); all pages stay prerendered. Validates with zod (name 2–100, email or phone, unit S4/S5/S6/"Nisam siguran", message ≤ 2000, preferred time ≤ 100, consent must be true, honeypot, body ≤ 10 KB), checks the `Origin` header (SITE_URL and the preview host pattern), verifies Cloudflare Turnstile server-side (with `remoteip`), limits 5 inquiries per 10 minutes per IP hash, answers JSON `{ok:true}` / `{ok:false,error,field?}` with `Cache-Control: no-store` and security headers.
+- D1 database `mp-premium-leads` (binding `DB`, EU jurisdiction, auto-provisioned on deploy) with `migrations/0001_leads.sql` (leads) and `0002_rate_limit.sql`. The lead is stored first; the IP is only stored as SHA-256(IP + daily salt).
+- Email through the Resend HTTP API (no SDK): Croatian plain-text + escaped HTML notification to `NOTIFY_EMAIL` with the unit price computed from data and Reply-To set to the buyer; optional buyer confirmation behind `SEND_BUYER_COPY`. A failed email never loses the lead and never turns a stored inquiry into an error for the buyer (error is logged, `email_status` is `failed`).
+- Contact form now posts via `fetch`: Turnstile (explicit render, loaded only near the viewport or on focus; test key `1x00000000000000000000AA` unless `PUBLIC_TURNSTILE_SITE_KEY` is set), honeypot, loading state, inline accessible errors, success message. Fallback e-mail and phone stay visible.
+- `SETUP_PHASE3.md`: click-by-click owner setup (Turnstile, Resend, secrets, build variable, deploy command).
+- Tests: schema, origin check, IP hash, rate limit, e-mail escaping and handler (fake D1, mocked fetch); site tests for form, Turnstile container, CSP and "no secrets in dist".
+
+#### Changed
+
+- `@astrojs/cloudflare` adapter added (`imageService: 'compile'`, `session: false`). Build output is now `dist/client` (static assets, `_headers`) and `dist/server`; site tests read `dist/client`.
+- `wrangler.jsonc`: `main`, D1 binding, `vars` (SITE_URL, SEND_BUYER_COPY); `previews` has no D1 binding, so previews never touch the production database.
+- npm scripts: `deploy` (= `wrangler deploy` then `wrangler d1 migrations apply DB --remote`), `deploy:preview` (= `wrangler preview`), `db:migrate:local`.
+- CSP in `public/_headers`: only `https://challenges.cloudflare.com` added to `script-src`, `frame-src` (new) and `connect-src`.
+- Privacy page describes what the form stores. `.dev.vars.example` lists all variables.
 
 ## [0.2.0] — 2026-11-29
 

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { buildingBUnits, site } from '../../src/data';
 import { discountedPrice, formatEUR, price } from '../../src/lib/price';
 
-const DIST = resolve(process.cwd(), 'dist');
+const DIST = resolve(process.cwd(), 'dist', 'client');
 const TEXT_EXT = new Set(['.html', '.css', '.js', '.mjs', '.json', '.txt', '.xml', '.svg', '.webmanifest', '.map']);
 
 function walk(dir: string): string[] {

@@ -491,3 +491,16 @@ tbody tr:hover td, tbody tr.sel td { background: rgba(255, 255, 255, 0.08); }
 .nav-links a { padding-inline: 0.5rem; }
 @media (max-width: 1099px) { .nav-links { display: none; } .js .nav-links { display: none; } }
 .mmenu { position: absolute; inset: 100% 0 auto 0; padding: 0.5rem max(5vw, 1rem) 1.25rem; max-height: calc(100vh - 4.5rem); }
+
+/* Obrazac za upit (faza 3) */
+.inquiry .fields { display: grid; gap: 0.8rem; }
+.inquiry .fields[hidden] { display: none; }
+.ferr { color: #ffb4a8; font-size: 0.875rem; }
+.ferr[hidden] { display: none; }
+.form-err { background: rgba(255, 120, 100, 0.12); border: 1px solid #ffb4a8; border-radius: 12px; padding: 0.7rem 0.9rem; margin: 0; }
+.inquiry [aria-invalid='true']:not([type='checkbox']) { border-color: #ffb4a8; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ts-box { min-height: 0; }
+.ts-box:not(:empty) { min-height: 65px; }
+.inquiry button[disabled] { opacity: 0.7; cursor: progress; }
+.ok-msg a { color: #fff; text-decoration: underline; }
