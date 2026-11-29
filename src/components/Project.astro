@@ -13,13 +13,13 @@ const freeText = freePhrase(freeCount);
     <div data-reveal>
       <h2 id="projekt-h">Dvije zgrade, jedan projekt.</h2>
       <p class="lead">
-        Kombinacija modernog dizajna, srednjodalmatinske arhitekture i vrhunske kvalitete izrade čini ovaj stambeni
-        projekt u mirnom dijelu Biograda posebno atraktivnim.
+        Moderan dizajn, dalmatinski arhitektonski izraz i vrhunska kvaliteta izrade spojeni su u mirnom stambenom dijelu
+        Biograda na Moru.
       </p>
       <p>
-        Zgrada A je dovršena, rasprodana i useljena, a pokazuje točno ono što kupujete. Zgrada B nastaje neposredno iza
-        nje kao njezin blizanac: dva kata iznad prizemlja, šest stanova, vlastiti ograđeni vrt i po dva parkirna mjesta
-        za svaki stan. Zgrada B ima svoju adresu, <b>{street}</b>, a ulaz se nalazi s istočne strane.
+        Zgrada A je dovršena i rasprodana, a pokazuje točno ono što kupujete. Zgrada B nastaje neposredno iza
+        nje kao njezin blizanac: prizemlje i dva kata, šest stanova, ograđena parcela i po dva parkirna mjesta za svaki
+        stan. Zgrada B ima svoju adresu, <b>{street}</b>, a ulaz se nalazi s istočne strane.
       </p>
       <div class="pcards">
         <a class="pcard hot" href="#zgrada-b">
@@ -33,7 +33,7 @@ const freeText = freePhrase(freeCount);
           <span class="k">A</span>
           <div>
             <h3>Zgrada A · rasprodana</h3>
-            <p>{site.buildingA.address.replace(/ \d+$/, '')}. Prvi dio projekta je dovršen, svih {buildingAUnits.length === 6 ? 'šest' : buildingAUnits.length} stanova je prodano, a zgrada je useljena.</p>
+            <p>{site.buildingA.address.replace(/ \d+$/, '')}. Prvi dio projekta je dovršen, svih {buildingAUnits.length === 6 ? 'šest' : buildingAUnits.length} stanova je prodano.</p>
           </div>
         </a>
       </div>

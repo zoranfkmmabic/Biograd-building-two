@@ -5,17 +5,17 @@ import { buildingASoldOut } from '../lib/building';
 
 const items: { icon: string; title: string; sub?: string }[] = [
   { icon: 'bolt', title: `Energetski razred ${site.buildingB.energyClass}` },
-  { icon: 'home', title: 'Masivna gradnja', sub: 'Cigla, cementna žbuka, kamene stepenice' },
+  { icon: 'home', title: 'Masivna gradnja', sub: 'Opeka, cementna žbuka, kamene stepenice' },
   { icon: 'house', title: 'Izravno od investitora', sub: 'Bez agencije' },
   { icon: 'shield', title: 'PDV uključen', sub: 'Bez poreza na promet' },
   { icon: 'parking', title: '2 parkirna mjesta', sub: 'Uz svaki stan' },
 ];
-if (buildingASoldOut) items.push({ icon: 'building', title: 'Zgrada A rasprodana i useljena', sub: 'Dokaz kvalitete uživo' });
+if (buildingASoldOut) items.push({ icon: 'building', title: 'Zgrada A dovršena i rasprodana', sub: 'Dokaz kvalitete uživo' });
 ---
 
 <section class="trust" aria-labelledby="trust-h">
   <div class="wrap">
-    <h2 id="trust-h">Zašto kupci vjeruju</h2>
+    <h2 id="trust-h">Zašto nam kupci vjeruju</h2>
     <ul class="trustgrid">
       {items.map((i) => (
         <li data-reveal>

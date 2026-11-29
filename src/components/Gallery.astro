@@ -20,8 +20,8 @@ const typeClass = (t: string) => (t === 'stvarna fotografija' ? 'real' : t === '
     <div data-reveal>
       <h2 id="gal-h">Eksterijer i interijer</h2>
       <p class="lead">
-        Stvarne fotografije i vizualizacije, svaka je označena. Vizualni prijedlog uređenja; potpuno namještanje po
-        sustavu „ključ u ruke“ nudimo po dogovoru.
+        Stvarne fotografije i vizualizacije, svaka je slika jasno označena. Interijeri na vizualizacijama prijedlog su
+        uređenja: stanovi se prodaju nenamješteni, a uređenje po sustavu „ključ u ruke“ nudimo po dogovoru.
       </p>
     </div>
     <div class="galwrap">
@@ -51,7 +51,7 @@ const typeClass = (t: string) => (t === 'stvarna fotografija' ? 'real' : t === '
             <figcaption>
               <span class={`gtype ${typeClass(g.type)}`}>{g.type}</span>
               {g.cap}
-              {g.credit && <small class="gcredit">Foto: {g.credit}</small>}
+              {g.credit && <small class="gcredit">Autori fotografija Biograda: {g.credit}</small>}
             </figcaption>
           </figure>
         ))}

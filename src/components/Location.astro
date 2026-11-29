@@ -33,7 +33,7 @@ const { travel } = location;
       <div class="karta-fallback">
         <h4>Zgrada B · {shortStreet}</h4>
         <p>Biograd na Moru, Hrvatska. Interaktivna karta trenutno nije dostupna na ovom uređaju.</p>
-        <a class="btn btn-sea" href={mapsHref} target="_blank" rel="noopener">Otvori u Google kartama</a>
+        <a class="btn btn-sea" href={mapsHref} target="_blank" rel="noopener">Otvorite u Google kartama</a>
       </div>
       {!site.plot.confirmed && <p class="karta-note">Oznaka je okvirna, točnu lokaciju potvrđujemo.</p>}
       <script is:inline type="application/json" id="karta-data" set:html={json} />
@@ -42,8 +42,8 @@ const { travel } = location;
     <div data-reveal>
       <h2 id="lok-h">Deset minuta hoda do svega važnog.</h2>
       <p class="lead">
-        Projekt je podjednako udaljen od centra Biograda, plaže Soline i Dalmalanda, a u blizini je i trgovački centar. U
-        planu je i golf-igralište, pa će lokacija s vremenom biti još privlačnija.
+        Do centra Biograda, plaže Soline i aquaparka Dalmaland ima oko 10&nbsp;minuta hoda, a u blizini je i trgovački centar. U
+        planu je i golf-igralište.
       </p>
     </div>
     <ul class="loc">

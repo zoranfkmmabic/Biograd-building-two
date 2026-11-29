@@ -1,8 +1,8 @@
 {
   "nearby": [
-    { "name": "Centar grada", "note": "10 min pješice", "file": "/img/biograd.webp", "alt": "Biograd na Moru iz zraka" },
-    { "name": "Plaža Soline", "note": "10 min pješice", "file": "/img/soline.webp", "alt": "Plaža Soline" },
-    { "name": "Dalmaland", "note": "10 min pješice", "file": "/img/dalmaland.webp", "alt": "Dalmaland aquapark" },
+    { "name": "Centar grada", "note": "10 min pješice", "file": "/img/biograd.webp", "alt": "Biograd na Moru iz zraka" },
+    { "name": "Plaža Soline", "note": "10 min pješice", "file": "/img/soline.webp", "alt": "Plaža Soline" },
+    { "name": "Dalmaland", "note": "10 min pješice", "file": "/img/dalmaland.webp", "alt": "Dalmaland aquapark" },
     { "name": "Golf-igralište", "note": "u planu", "file": "/img/golf.webp", "alt": "Golf-igralište, ilustracija" }
   ],
   "mapPlaces": [
@@ -13,15 +13,15 @@
   ],
   "travel": {
     "car": [
-      { "place": "Zagreb", "time": "≈ 3 h" },
-      { "place": "Graz", "time": "≈ 5 h" },
-      { "place": "Beč", "time": "≈ 6,5 h" },
-      { "place": "München", "time": "≈ 8 h" }
+      { "place": "Zagreb", "time": "≈ 3 h" },
+      { "place": "Graz", "time": "≈ 5 h" },
+      { "place": "Beč", "time": "≈ 6,5 h" },
+      { "place": "München", "time": "≈ 8 h" }
     ],
     "airports": [
-      { "place": "Zadar", "time": "≈ 30 min" },
-      { "place": "Split", "time": "≈ 1 h 45 min" }
+      { "place": "Zadar", "time": "≈ 30 min" },
+      { "place": "Split", "time": "≈ 1 h 45 min" }
     ],
-    "note": "Vremena vožnje su okvirna, provjerit ćemo."
+    "note": "Vremena vožnje su okvirna i ovise o prometu."
   }
 }

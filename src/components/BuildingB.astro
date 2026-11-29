@@ -70,7 +70,7 @@ const constructionMonth = construction.dateLabel;
         <h2 id="zb-h">Isti stanovi, nova zgrada. Odaberite svoj dom.</h2>
         <p class="lead">
           Zgrada B ponavlja dokazani raspored prve zgrade, a donosi i jedno poboljšanje: <b>dodatni WC u svakom stanu</b>.
-          Dva stana u prizemlju imaju velike privatne vrtove, a na svakom katu su dva stana s terasom. Okrenite 3D model,
+          Dva stana u prizemlju imaju velike privatne vrtove, a na svakom katu dva su stana s natkrivenom terasom. Okrenite 3D model,
           otvorite ga po etažama i kliknite na stan.
         </p>
       </div>
@@ -135,7 +135,7 @@ const constructionMonth = construction.dateLabel;
             ) : (
               <>
                 <p class="big">{eur(u)}</p>
-                <p class="dmeta small">{m2(u.area)} × {formatEUR(site.pricing.pricePerM2)}/m²</p>
+                <p class="dmeta small">{m2(u.area)}&nbsp;×&nbsp;{formatEUR(site.pricing.pricePerM2)}/m²</p>
               </>
             )}
             <ul class="chips">
@@ -183,11 +183,11 @@ const constructionMonth = construction.dateLabel;
       {freeUnits.map((u) => (
         <article class="card" id={`stan-${u.unit.toLowerCase()}`} data-unit={u.unit} data-pick={u.unit}>
           <div class="card-body">
-            <p class="card-meta">{u.floorLabel} · {sideLabel[u.side]} · {m2(u.area)}</p>
+            <p class="card-meta">{u.floorLabel} · {sideAdj[u.side]} strana · {m2(u.area)}</p>
             <h3>Stan {u.unit} <span class="pill ok">Slobodno</span></h3>
             <p class="card-price" data-card-price>{eur(u)}</p>
             <p class="card-discount">
-              uz uplatu 50 % do {discountDeadlineText}: <strong data-card-discount>{formatEUR(discountedPrice(u.area, site))}</strong>
+              uz uplatu 50&nbsp;% cijene do {discountDeadlineText}: <strong data-card-discount>{formatEUR(discountedPrice(u.area, site))}</strong>
             </p>
             {u.extraWC && <p class="highlight">Dodatni WC</p>}
             <p>{u.description}</p>
@@ -214,7 +214,7 @@ const constructionMonth = construction.dateLabel;
     <div class="build" data-reveal>
       <h3>Zgrada B danas</h3>
       <p>
-        Stvarne fotografije gradilišta iz <time datetime={construction.dateIso}>{constructionMonth}</time> Prizemlje je
+        Stvarne fotografije gradilišta, stanje: <time datetime={construction.dateIso}>{constructionMonth}</time> Prizemlje je
         izliveno i ozidano, a slijedi ploča prvog kata. Useljenje je planirano za {moveInMonth}
       </p>
       <div class="trio">
@@ -228,10 +228,11 @@ const constructionMonth = construction.dateLabel;
     </div>
 
     <p class="note">
-      <b>Popust {formatEUR(site.pricing.earlyDiscountPerM2)}/m²</b> uz uplatu 50 % cijene do {discountDeadlineText} Cijena je
-      izračunata kao ukupna površina stana × {formatEUR(site.pricing.pricePerM2)}/m², PDV je uključen. Svaki stan uključuje 2
-      parkirna mjesta. Stanovi se prodaju nenamješteni, a na slikama je prikazan prijedlog uređenja. Ostatak se može platiti
-      i kreditom; kupnja samo kreditom ide bez popusta, jer banka isplaćuje tek nakon uporabne dozvole.
+      <b>Popust {formatEUR(site.pricing.earlyDiscountPerM2)}/m²</b> uz uplatu 50&nbsp;% cijene do {discountDeadlineText} Ostatak
+      možete platiti i stambenim kreditom. Kod kupnje isključivo kreditom popust se ne odobrava jer banka kredit isplaćuje
+      tek nakon izdavanja uporabne dozvole. Cijena je izračunata kao ukupna površina stana × {formatEUR(site.pricing.pricePerM2)}/m²,
+      a PDV je uključen. Uz svaki stan idu 2 parkirna mjesta. Stanovi se prodaju nenamješteni, a na slikama je prikazan
+      prijedlog uređenja; uređenje po sustavu „ključ u ruke“ moguće je po dogovoru.
     </p>
   </div>
 </section>
