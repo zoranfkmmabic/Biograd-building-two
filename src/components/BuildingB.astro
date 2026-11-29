@@ -2,9 +2,10 @@
 import { getImage } from 'astro:assets';
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
-import { buildingBUnits, construction, site } from '../data';
+import { buildingBUnits, construction, drawings, site } from '../data';
 import type { Unit } from '../data/schema';
 import { asset } from '../lib/images';
+import { areaBreakdown } from '../lib/areas';
 import { discountedPrice, formatEUR, formatM2, price } from '../lib/price';
 import { discountDeadlineText, freeUnits, moveInName } from '../lib/building';
 
@@ -15,34 +16,42 @@ const defaultUnit = (freeUnits[0] ?? buildingBUnits[0])!.unit;
 const moveInMonth = moveInName(site.buildingB.moveIn);
 
 const m2 = formatM2;
+const AREA_NOTE = 'Prodajna površina = neto unutra + vanjski prostori po koeficijentu + udio u parkingu i okolišu.';
 const eur = (u: Unit) => formatEUR(price(u.area, site));
 
 function chips(u: Unit): { icon: string; text: string; accent?: boolean }[] {
-  const find = (re: RegExp) => u.rooms.find((r) => re.test(r.name));
-  const bedrooms = u.rooms.filter((r) => /^Spava/.test(r.name)).length;
+  const find = (re: RegExp) => u.outdoor.find((r) => re.test(r.name));
+  const bedrooms = u.rooms.filter((r) => r.name === 'Soba').length;
   const c: { icon: string; text: string; accent?: boolean }[] = [
     { icon: 'bed', text: `${bedrooms} spavaće sobe` },
     { icon: 'bath', text: 'Kupaonica' },
   ];
   if (u.extraWC) c.push({ icon: 'wc', text: 'Dodatni WC', accent: true });
-  const cov = find(/^Natkrivena/);
-  if (cov) c.push({ icon: 'sun', text: `Natkrivena terasa ${m2(cov.area)}` });
-  const open = find(/^Otvorena/);
-  if (open) c.push({ icon: 'sun', text: `Otvorena terasa ${m2(open.area)}` });
-  if (u.garden) c.push({ icon: 'leaf', text: `Privatni vrt ${m2(u.garden)}` });
+  const cov = find(/^Natkriven[ai] (terasa|balkon)/);
+  if (cov) c.push({ icon: 'sun', text: `${cov.name} ${m2(cov.area)}` });
+  const open = find(/^Nenatkrivena/);
+  if (open) c.push({ icon: 'sun', text: `${open.name} ${m2(open.area)}` });
+  if (u.floor === 0) c.push({ icon: 'leaf', text: 'Izlaz na uređeni vrt' });
   if (u.floor === 2) c.push({ icon: 'building', text: 'Najviši kat' });
   c.push({ icon: 'car', text: '2 parkirna mjesta' });
   return c;
 }
 
-function roomRows(u: Unit): [string, string][] {
-  const rows: [string, string][] = [];
-  for (const r of u.rooms) {
-    rows.push([r.name, m2(r.area)]);
-    if (r.name === 'Kupaonica' && u.extraWC) rows.push(['Dodatni WC', '✓']);
+type Row = { label: string; value: string; kind?: 'sum' | 'out' | 'share' | 'sales' };
+
+/** Razrada površina kako je u projektu: prostorije, ukupno neto, vanjski dijelovi, prodajna površina. */
+function roomRows(u: Unit): Row[] {
+  const rows: Row[] = [];
+  for (const r of u.rooms) rows.push({ label: r.code ? `${r.code} ${r.name}` : r.name, value: m2(r.area) });
+  if (u.netArea !== undefined) rows.push({ label: 'Ukupno neto (unutra)', value: m2(u.netArea), kind: 'sum' });
+  const b = areaBreakdown(u);
+  for (const o of b.outdoor) {
+    const coef = o.coefficient.toFixed(2).replace('.', ',');
+    rows.push({ label: `${o.code} ${o.name}`, value: `${m2(o.area)} × ${coef} = ${m2(o.weighted)}`, kind: 'out' });
   }
-  if (u.garden) rows.push(['Vrt', m2(u.garden)]);
-  rows.push(['Parking', '2 mjesta']);
+  rows.push({ label: 'Udio u parkingu i okolišu', value: m2(b.shareParkingSurroundings), kind: 'share' });
+  rows.push({ label: 'Prodajna površina', value: m2(u.area), kind: 'sales' });
+  rows.push({ label: 'Parking', value: '2 mjesta' });
   return rows;
 }
 
@@ -59,6 +68,7 @@ const planFull = Object.fromEntries(
     freeUnits.map(async (u) => [u.unit, u.floorPlan ? (await getImage({ src: asset(u.floorPlan), format: 'webp', quality: 90 })).src : ''] as const),
   ),
 );
+const drawFull = await Promise.all(drawings.map(async (d) => (await getImage({ src: asset(d.file), format: 'webp', quality: 90 })).src));
 const constructionMonth = construction.dateLabel;
 ---
 
@@ -70,7 +80,7 @@ const constructionMonth = construction.dateLabel;
         <h2 id="zb-h">Isti stanovi, nova zgrada. Odaberite svoj dom.</h2>
         <p class="lead">
           Zgrada B ponavlja dokazani raspored prve zgrade, a donosi i jedno poboljšanje: <b>dodatni WC u svakom stanu</b>.
-          Dva stana u prizemlju imaju velike privatne vrtove, a na svakom katu dva su stana s natkrivenom terasom. Okrenite 3D model,
+          Stanovi u prizemlju imaju natkrivenu i nenatkrivenu terasu s izlazom na uređeni vrt, a stanovi na katovima natkriveni balkon. Okrenite 3D model,
           otvorite ga po etažama i kliknite na stan.
         </p>
       </div>
@@ -142,8 +152,9 @@ const constructionMonth = construction.dateLabel;
               {chips(u).map((c) => <li class={c.accent ? 'new' : undefined}><Icon name={c.icon} />{c.text}</li>)}
             </ul>
             <ul class="rooms">
-              {roomRows(u).map(([n, v]) => <li><span>{n}</span><b>{v}</b></li>)}
+              {roomRows(u).map((r) => <li class={r.kind}><span>{r.label}</span><b>{r.value}</b></li>)}
             </ul>
+            <p class="rooms-note">{AREA_NOTE}</p>
             {u.description && <p class="ddesc">{u.description}</p>}
             {u.status !== 'prodano' && <a class="btn btn-sea" href="#kontakt" data-ask={u.unit}>Pošalji upit za {u.unit}</a>}
           </div>
@@ -159,7 +170,8 @@ const constructionMonth = construction.dateLabel;
             <th scope="col">Stan</th>
             <th scope="col">Etaža</th>
             <th scope="col" class="hide-s">Strana</th>
-            <th scope="col" class="n">Površina</th>
+            <th scope="col" class="n hide-s">Neto unutra</th>
+            <th scope="col" class="n">Prodajna površina</th>
             <th scope="col" class="n">Cijena</th>
             <th scope="col">Status</th>
           </tr>
@@ -170,6 +182,7 @@ const constructionMonth = construction.dateLabel;
               <th scope="row"><button type="button" class="rowbtn" data-pick={u.unit} aria-pressed={u.unit === defaultUnit ? 'true' : 'false'} aria-label={`Odaberi stan ${u.unit}`}>{u.unit}</button></th>
               <td>{u.floorLabel}</td>
               <td class="hide-s">{sideLabel[u.side]}</td>
+              <td class="n hide-s">{u.netArea ? m2(u.netArea) : '—'}</td>
               <td class="n">{m2(u.area)}</td>
               <td class="n" data-price>{u.status === 'prodano' ? '—' : eur(u)}</td>
               <td><span class={`pill ${u.status === 'prodano' ? 'no' : u.status === 'rezervirano' ? 'q' : 'ok'}`}>{statusLabel[u.status]}</span></td>
@@ -192,24 +205,48 @@ const constructionMonth = construction.dateLabel;
             {u.extraWC && <p class="highlight">Dodatni WC</p>}
             <p>{u.description}</p>
             <ul class="rooms">
-              {roomRows(u).map(([n, v]) => <li><span>{n}</span><b>{v}</b></li>)}
+              {roomRows(u).map((r) => <li class={r.kind}><span>{r.label}</span><b>{r.value}</b></li>)}
             </ul>
+            <p class="rooms-note">{AREA_NOTE}</p>
             <a class="btn btn-sea" href="#kontakt" data-ask={u.unit}>Pošalji upit za {u.unit}</a>
           </div>
           {u.floorPlan && (
             <a class="plan-link" href={planFull[u.unit]} target="_blank" rel="noopener" aria-label={`Tlocrt stana ${u.unit} u punoj veličini (otvara se u novoj kartici)`}>
               <Photo
                 file={u.floorPlan}
-                alt={`Tlocrt stana ${u.unit}, ${u.floorLabel.toLowerCase()}, ${sideLabel[u.side].toLowerCase()}, ${m2(u.area)}`}
+                alt={`Tlocrt stana ${u.unit}, ${u.floorLabel.toLowerCase()}, ${sideLabel[u.side].toLowerCase()}, prodajna površina ${m2(u.area)}`}
                 sizes="(min-width: 60rem) 380px, 90vw"
                 widths={[375, 750]}
                 quality={90}
               />
+              <span class="plan-cap">Tlocrt iz arhitektonskog projekta</span>
             </a>
           )}
         </article>
       ))}
     </div>
+
+    <div class="drawings" data-reveal id="nacrti-zgrade">
+      <h3>Nacrti zgrade B</h3>
+      <p>Crteži iz arhitektonskog projekta. Kliknite na crtež za povećanje.</p>
+      <div class="trio">
+        {drawings.map((d, i) => (
+          <figure>
+            <button type="button" class="dr-open" data-full={drawFull[i]} data-alt={d.alt} data-cap={d.caption} aria-label={`Povećaj crtež: ${d.title}`}>
+              <Photo file={d.file} alt={d.alt} sizes="(min-width: 60rem) 380px, 90vw" widths={[400, 800, 1200]} quality={90} />
+            </button>
+            <figcaption>{d.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    <dialog class="lb" id="dr-lb" aria-label="Povećani crtež" aria-modal="true">
+      <div class="lb-inner">
+        <button type="button" class="lb-close" id="dr-close" aria-label="Zatvori (Esc)"><Icon name="close" /></button>
+        <img id="dr-img" alt="Povećani crtež" />
+        <p class="lb-cap" id="dr-cap"></p>
+      </div>
+    </dialog>
 
     <div class="build" data-reveal>
       <h3>Zgrada B danas</h3>
@@ -231,7 +268,7 @@ const constructionMonth = construction.dateLabel;
       <b>Popust {formatEUR(site.pricing.earlyDiscountPerM2)}/m²</b> uz uplatu 50&nbsp;% cijene do {discountDeadlineText} Ostatak
       možete platiti i stambenim kreditom. Kod kupnje isključivo kreditom popust se ne odobrava jer banka kredit isplaćuje
       tek nakon izdavanja uporabne dozvole. Cijena je izračunata kao ukupna površina stana × {formatEUR(site.pricing.pricePerM2)}/m²,
-      a PDV je uključen. Uz svaki stan idu 2 parkirna mjesta. Stanovi se prodaju nenamješteni, a na slikama je prikazan
+      a PDV je uključen. Prodajna površina je ona navedena u ugovoru; neto površine prostorija preuzete su iz arhitektonskog projekta. Uz svaki stan idu 2 parkirna mjesta. Stanovi se prodaju nenamješteni, a na slikama je prikazan
       prijedlog uređenja; uređenje po sustavu „ključ u ruke“ moguće je po dogovoru.
     </p>
   </div>
@@ -239,4 +276,5 @@ const constructionMonth = construction.dateLabel;
 
 <script>
   import '../scripts/zgrada-b';
+  import '../scripts/drawings';
 </script>

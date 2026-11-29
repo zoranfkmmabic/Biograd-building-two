@@ -6,6 +6,8 @@ import { location, site } from '../data';
 const street = site.buildingB.address.split(',')[0] ?? '';
 const shortStreet = street.replace(/^Ulica /, '');
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${site.plot.lat},${site.plot.lon}`;
+// Google Earth (3D, satelit): pogled na parcelu iz zraka, nagib 60°, 350 m udaljenosti.
+const earthHref = `https://earth.google.com/web/@${site.plot.lat},${site.plot.lon},30a,350d,35y,0h,60t,0r`;
 const mapData = {
   plot: { lat: site.plot.lat, lon: site.plot.lon, label: `Zgrada B · ${shortStreet}`, confirmed: site.plot.confirmed },
   buildingA: { lat: site.buildingA.lat, lon: site.buildingA.lon, label: `Zgrada A · ${site.buildingA.address}` },
@@ -25,6 +27,7 @@ const { travel } = location;
         </div>
         <div class="karta-ctl">
           <button type="button" class="karta-play" data-karta-play aria-label="Pokreni putovanje od Zemlje do stana">▶ Od Zemlje do stana</button>
+          <a class="karta-play" href={earthHref} target="_blank" rel="noopener" aria-label="Otvorite lokaciju u 3D prikazu Google Eartha (otvara se u novoj kartici)">🌍 Google Earth 3D</a>
         </div>
       </div>
       <div class="karta-map" role="region" aria-label={`Interaktivna karta: lokacija zgrade B u Biogradu na Moru, ${street}`}>

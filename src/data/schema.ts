@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { areaBreakdown } from '../lib/areas';
 
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Očekivan format GGGG-MM');
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Očekivan format GGGG-MM-DD');
@@ -42,9 +43,20 @@ export const siteSchema = z.object({
 });
 
 const room = z.object({
+  code: z.string().regex(/^S[1-6]\.\d+$/).optional(),
   name: z.string().min(1),
   area: z.number().positive(),
 });
+
+// Vanjski dio stana (terasa, balkon) kako ga vodi projekt: površina i koeficijent (0,5 natkriveno, 0,25 nenatkriveno).
+const outdoorPart = z.object({
+  code: z.string().regex(/^S[1-6]\.\d+$/),
+  name: z.string().min(1),
+  area: z.number().positive(),
+  coefficient: z.number().positive().max(1),
+});
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export const unitSchema = z
   .object({
@@ -54,11 +66,15 @@ export const unitSchema = z
     floor: z.union([z.literal(0), z.literal(1), z.literal(2)]),
     floorLabel: z.enum(['Prizemlje', '1. kat', '2. kat']),
     side: z.enum(SIDES),
+    /** Prodajna površina (m²) koja se koristi za cijenu. */
     area: z.number().positive(),
+    /** Ukupno neto unutarnja površina prema projektu (zbroj prostorija). */
+    netArea: z.number().positive().optional(),
     status: z.enum(UNIT_STATUSES),
     extraWC: z.boolean(),
     garden: z.number().positive().nullable(),
     rooms: z.array(room).min(1),
+    outdoor: z.array(outdoorPart).default([]),
     description: z.string().min(1).nullable(),
     floorPlan: z
       .string()
@@ -66,11 +82,20 @@ export const unitSchema = z
       .nullable(),
   })
   .refine((u) => u.id === `${u.building}-${u.unit}`, { message: 'id mora biti <zgrada>-<stan>' })
-  .refine((u) => (u.floor === 0 ? u.garden !== null : u.garden === null), {
+  .refine((u) => u.floor === 0 || u.garden === null, {
     message: 'Vrt imaju samo stanovi u prizemlju',
   })
   .refine((u) => u.building !== 'B' || (u.extraWC && u.description !== null && u.floorPlan !== null), {
     message: 'Zgrada B: dodatni WC, opis i tlocrt su obavezni',
+  })
+  .refine((u) => u.building !== 'B' || (u.netArea !== undefined && u.outdoor.length > 0), {
+    message: 'Zgrada B: neto površina i vanjski dijelovi (terasa/balkon) su obavezni',
+  })
+  .refine((u) => u.netArea === undefined || round2(u.rooms.reduce((s, r) => s + r.area, 0)) === u.netArea, {
+    message: 'netArea mora biti zbroj površina prostorija',
+  })
+  .refine((u) => u.building !== 'B' || areaBreakdown(u).shareParkingSurroundings >= 0, {
+    message: 'Udio u parkingu i okolišu (prodajna − projektni zbroj) ne smije biti negativan',
   });
 
 export const unitsSchema = z.array(unitSchema).superRefine((units, ctx) => {
@@ -117,6 +142,11 @@ export type FaqItem = z.infer<typeof faqSchema>[number];
 export type GalleryItem = z.infer<typeof gallerySchema>[number];
 
 const assetPath = z.string().regex(/^\/img\/[a-z0-9-]+\.(webp|jpg|png)$/);
+
+export const drawingsSchema = z
+  .array(z.object({ file: z.string().regex(/^\/img\/[a-z0-9-]+\.webp$/), alt: z.string().min(1), caption: z.string().min(1), title: z.string().min(1) }))
+  .min(1);
+export type Drawing = z.infer<typeof drawingsSchema>[number];
 
 export const qualitySchema = z.array(z.object({ icon: z.string().min(1), title: z.string().min(1), text: z.string().min(1) })).length(9);
 
