@@ -24,10 +24,11 @@ export function freePhrase(n: number): string {
 
 const MONTHS_GEN = ['siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja', 'srpnja', 'kolovoza', 'rujna', 'listopada', 'studenoga', 'prosinca'];
 
-/** "2027-01-31" -> "siječnja 2027." */
-export function deadlineLabel(iso: string): string {
-  const [y = '', m = '1'] = iso.split('-');
-  return `${MONTHS_GEN[Number(m) - 1]} ${y}.`;
+/** "2027-01-31" -> "31. siječnja 2027." */
+export function deadlineLabel(iso: string, exact = true): string {
+  const [y = '', m = '1', d = '1'] = iso.split('-');
+  const month = `${MONTHS_GEN[Number(m) - 1]} ${y}.`;
+  return exact ? `${Number(d)}. ${month}` : month;
 }
 
 /** "2027-11" -> "11/2027." */
@@ -38,3 +39,14 @@ export function moveInLabel(ym: string): string {
 
 export const telHref = `tel:${site.contact.phone.replaceAll(' ', '')}`;
 export const priceLabel = (area: number) => formatEUR(price(area, site));
+
+/** Rok popusta iz podataka: točan datum kad je potvrđen, inače samo mjesec i godina. */
+export const discountDeadlineText = deadlineLabel(site.pricing.discountDeadline, site.pricing.discountDeadlineConfirmed);
+
+const MONTHS_NOM = ['siječanj', 'veljača', 'ožujak', 'travanj', 'svibanj', 'lipanj', 'srpanj', 'kolovoz', 'rujan', 'listopad', 'studeni', 'prosinac'];
+
+/** "2027-11" -> "studeni 2027." */
+export function moveInName(ym: string): string {
+  const [y = '', m = '1'] = ym.split('-');
+  return `${MONTHS_NOM[Number(m) - 1]} ${y}.`;
+}

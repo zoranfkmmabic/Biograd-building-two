@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { quality, site } from '../data';
+---
+
+<section class="band" id="kvaliteta" aria-labelledby="kv-h">
+  <div class="wrap">
+    <div data-reveal>
+      <h2 id="kv-h">Kvaliteta koja se vidi i ona koja se ne vidi.</h2>
+      <p class="lead">Gradimo masivno i opremamo prvoklasno, a svaki detalj možete provjeriti u već useljenoj zgradi A.</p>
+    </div>
+    <ul class="q">
+      {quality.map((c) => (
+        <li data-reveal>
+          <Icon name={c.icon} />
+          <h3>{c.title}</h3>
+          <p>{c.text.replace('{energyClass}', site.buildingB.energyClass)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

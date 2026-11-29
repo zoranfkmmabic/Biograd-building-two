@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import { asset } from '../lib/images';
+
+interface Props {
+  file: string;
+  alt: string;
+  sizes: string;
+  /** Nativna širina slike ograničava stvarne širine. */
+  widths?: number[];
+  eager?: boolean;
+  class?: string;
+  pictureClass?: string;
+  quality?: number;
+}
+const { file, alt, sizes, widths = [400, 800, 1200, 1600], eager = false, class: cls, pictureClass, quality = 72 } = Astro.props;
+const src = asset(file);
+const usable = widths.filter((w) => w <= src.width);
+const ws = usable.length ? usable : [src.width];
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif', 'webp']}
+  fallbackFormat="webp"
+  widths={ws}
+  sizes={sizes}
+  quality={quality}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'sync' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+  class={cls}
+  pictureAttributes={{ class: pictureClass }}
+/>

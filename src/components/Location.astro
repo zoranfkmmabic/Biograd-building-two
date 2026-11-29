@@ -1,0 +1,80 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { location, site } from '../data';
+
+const street = site.buildingB.address.split(',')[0] ?? '';
+const shortStreet = street.replace(/^Ulica /, '');
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${site.plot.lat},${site.plot.lon}`;
+const mapData = {
+  plot: { lat: site.plot.lat, lon: site.plot.lon, label: `Zgrada B · ${shortStreet}`, confirmed: site.plot.confirmed },
+  buildingA: { lat: site.buildingA.lat, lon: site.buildingA.lon, label: `Zgrada A · ${site.buildingA.address}` },
+  places: location.mapPlaces,
+};
+const json = JSON.stringify(mapData).replace(/</g, '\\u003c');
+const { travel } = location;
+---
+
+<section class="band soft" id="lokacija" aria-labelledby="lok-h">
+  <div class="wrap">
+    <div class="karta" id="karta" data-reveal>
+      <div class="karta-head">
+        <div>
+          <h3>Od Zemlje do vašeg stana</h3>
+          <p>Zumirajte od cijelog planeta do parcele u Biogradu na Moru.</p>
+        </div>
+        <div class="karta-ctl">
+          <button type="button" class="karta-play" data-karta-play aria-label="Pokreni putovanje od Zemlje do stana">▶ Od Zemlje do stana</button>
+        </div>
+      </div>
+      <div class="karta-map" role="region" aria-label={`Interaktivna karta: lokacija zgrade B u Biogradu na Moru, ${street}`}>
+        <div class="karta-hint">Kliknite na kartu za zumiranje</div>
+      </div>
+      <div class="karta-fallback">
+        <h4>Zgrada B · {shortStreet}</h4>
+        <p>Biograd na Moru, Hrvatska. Interaktivna karta trenutno nije dostupna na ovom uređaju.</p>
+        <a class="btn btn-sea" href={mapsHref} target="_blank" rel="noopener">Otvori u Google kartama</a>
+      </div>
+      {!site.plot.confirmed && <p class="karta-note">Oznaka je okvirna, točnu lokaciju potvrđujemo.</p>}
+      <script is:inline type="application/json" id="karta-data" set:html={json} />
+    </div>
+
+    <div data-reveal>
+      <h2 id="lok-h">Deset minuta hoda do svega važnog.</h2>
+      <p class="lead">
+        Projekt je podjednako udaljen od centra Biograda, plaže Soline i Dalmalanda, a u blizini je i trgovački centar. U
+        planu je i golf-igralište, pa će lokacija s vremenom biti još privlačnija.
+      </p>
+    </div>
+    <ul class="loc">
+      {location.nearby.map((n) => (
+        <li data-reveal>
+          <figure>
+            <Photo file={n.file} alt={n.alt} sizes="(min-width: 60rem) 300px, 46vw" widths={[400, 800]} />
+            <figcaption><b>{n.name}</b><span>{n.note}</span></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+
+    <div class="travel" data-reveal>
+      <h3><Icon name="car" />Dolazak</h3>
+      <div class="tcols">
+        <div>
+          <h4>Autom do Biograda</h4>
+          <ul>{travel.car.map((r) => <li><span>{r.place}</span><b>{r.time}</b></li>)}</ul>
+        </div>
+        <div>
+          <h4>Zračne luke</h4>
+          <ul>{travel.airports.map((r) => <li><span>{r.place}</span><b>{r.time}</b></li>)}</ul>
+        </div>
+      </div>
+      <p class="tnote">{travel.note}</p>
+    </div>
+    <p class="maplink"><a href={mapsHref} target="_blank" rel="noopener">Zgrada B: {site.buildingB.address} – otvorite kartu ↗</a></p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/karta';
+</script>

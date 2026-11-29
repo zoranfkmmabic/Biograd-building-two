@@ -34,6 +34,11 @@ export const siteSchema = z.object({
     lon: z.number().min(-180).max(180),
     confirmed: z.boolean(),
   }),
+  buildingA: z.object({
+    address: z.string().min(1),
+    lat: z.number().min(-90).max(90),
+    lon: z.number().min(-180).max(180),
+  }),
 });
 
 const room = z.object({
@@ -110,3 +115,28 @@ export type Unit = z.infer<typeof unitSchema>;
 export type UnitStatus = (typeof UNIT_STATUSES)[number];
 export type FaqItem = z.infer<typeof faqSchema>[number];
 export type GalleryItem = z.infer<typeof gallerySchema>[number];
+
+const assetPath = z.string().regex(/^\/img\/[a-z0-9-]+\.(webp|jpg|png)$/);
+
+export const qualitySchema = z.array(z.object({ icon: z.string().min(1), title: z.string().min(1), text: z.string().min(1) })).length(9);
+
+export const biogradSchema = z.object({
+  cards: z.array(z.object({ title: z.string().min(1), text: z.string().min(1) })).length(4),
+  wide: z.object({ file: assetPath, alt: z.string().min(1) }),
+  photos: z.array(z.object({ file: assetPath, alt: z.string().min(1), caption: z.string().min(1) })).min(1),
+});
+
+const timeRow = z.object({ place: z.string().min(1), time: z.string().min(1) });
+export const locationSchema = z.object({
+  nearby: z.array(z.object({ name: z.string().min(1), note: z.string().min(1), file: assetPath, alt: z.string().min(1) })).min(1),
+  mapPlaces: z.array(z.object({ name: z.string().min(1), lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) })),
+  travel: z.object({ car: z.array(timeRow).min(1), airports: z.array(timeRow).min(1), note: z.string().min(1) }),
+});
+
+export const constructionSchema = z.object({
+  dateLabel: z.string().min(1),
+  dateIso: yearMonth,
+  photos: z.array(z.object({ file: assetPath, alt: z.string().min(1), caption: z.string().min(1) })).min(1),
+});
+
+export type Quality = z.infer<typeof qualitySchema>;

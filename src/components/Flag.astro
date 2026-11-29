@@ -1,0 +1,30 @@
+---
+interface Props { code: 'hr' | 'en' | 'de' }
+const { code } = Astro.props;
+---
+
+{code === 'hr' && (
+  <svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false">
+    <rect width="20" height="4.67" fill="#ff0000" />
+    <rect y="4.67" width="20" height="4.67" fill="#ffffff" />
+    <rect y="9.33" width="20" height="4.67" fill="#171796" />
+    <rect x="8" y="4.3" width="4" height="5" rx=".8" fill="#fff" stroke="#d2453b" stroke-width=".7" />
+    <path d="M8.6 5h2.8v3.6H8.6z" fill="#d2453b" opacity=".6" />
+  </svg>
+)}
+{code === 'en' && (
+  <svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false">
+    <rect width="20" height="14" fill="#012169" />
+    <path d="M0 0L20 14M20 0L0 14" stroke="#fff" stroke-width="3" />
+    <path d="M0 0L20 14M20 0L0 14" stroke="#c8102e" stroke-width="1.2" />
+    <path d="M10 0V14M0 7H20" stroke="#fff" stroke-width="4.5" />
+    <path d="M10 0V14M0 7H20" stroke="#c8102e" stroke-width="2.6" />
+  </svg>
+)}
+{code === 'de' && (
+  <svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" focusable="false">
+    <rect width="20" height="4.67" fill="#000" />
+    <rect y="4.67" width="20" height="4.67" fill="#d00" />
+    <rect y="9.33" width="20" height="4.67" fill="#ffce00" />
+  </svg>
+)}

@@ -1,0 +1,39 @@
+---
+import Photo from './Photo.astro';
+import { biograd, gallery } from '../data';
+
+// Podaci o autorima su na jednom mjestu: gallery.json (Wikimedia slike).
+const wiki = gallery.filter((g) => g.type === 'Wikimedia Commons');
+const credits = [...new Set(wiki.map((g) => g.credit).filter((c): c is string => Boolean(c)))];
+---
+
+<section class="band why" id="biograd" aria-labelledby="bg-h">
+  <div class="wrap">
+    <div class="whyhead" data-reveal>
+      <div>
+        <span class="tag tag-sea">Zašto Biograd na Moru</span>
+        <h2 id="bg-h">Grad u kojem se dobro živi cijele godine.</h2>
+        <p class="lead">
+          Biograd na Moru nije samo ljetno odredište: uz more, škole, zdravstvo, trgovine i blage zime ovo je grad za život
+          tijekom cijele godine.
+        </p>
+      </div>
+      <div class="stat10"><b>10</b><span>minuta hoda<br />do plaže Soline i centra</span></div>
+    </div>
+    <figure class="wide" data-reveal>
+      <Photo file={biograd.wide.file} alt={biograd.wide.alt} sizes="(min-width: 80rem) 1240px, 92vw" widths={[640, 960, 1200]} />
+    </figure>
+    <div class="whygrid">
+      {biograd.cards.map((c) => <div data-reveal><h3>{c.title}</h3><p>{c.text}</p></div>)}
+    </div>
+    <div class="trio">
+      {biograd.photos.map((p) => (
+        <figure data-reveal>
+          <Photo file={p.file} alt={p.alt} sizes="(min-width: 50rem) 400px, 92vw" widths={[400, 800]} />
+          <figcaption>{p.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    {credits.length > 0 && <p class="credit">Fotografije Biograda: Wikimedia Commons, autori {credits.join('; ')}.</p>}
+  </div>
+</section>

@@ -1,8 +1,12 @@
 ---
 import '../styles/global.css';
-import { site } from '../data';
+import { getImage } from 'astro:assets';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import logo from '../assets/img/logo.png';
+import ogSource from '../assets/img/zgrada-a.webp';
 import { SITE_URL } from '../config';
-import { telHref } from '../lib/building';
 
 interface Props {
   title: string;
@@ -13,41 +17,12 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, path = '/', lang = 'hr', noindex = false } = Astro.props;
+const home = path === '/';
 const canonical = `${SITE_URL}${path}`;
-const ogImage = `${SITE_URL}/img/zgrada-a.webp`;
+const og = await getImage({ src: ogSource, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const icon = await getImage({ src: logo, width: 96, format: 'png' });
 const ogLocale = { hr: 'hr_HR', en: 'en_US', de: 'de_DE' }[lang];
-
-const ui = {
-  hr: {
-    skip: 'Preskoči na sadržaj',
-    nav: [['Zgrada B', '/#zgrada-b'], ['Zgrada A', '/#zgrada-a'], ['Kontakt', '/#kontakt']],
-    call: 'Nazovite',
-    disclaimer: 'Prikazi su vizualizacije; stanovi se prodaju nenamješteni.',
-    privacy: 'Privatnost',
-    langNav: 'Jezik',
-  },
-  en: {
-    skip: 'Skip to content',
-    nav: [['Building B', '/#zgrada-b'], ['Building A', '/#zgrada-a'], ['Contact', '/#kontakt']],
-    call: 'Call us',
-    disclaimer: 'Images are visualisations; apartments are sold unfurnished.',
-    privacy: 'Privacy',
-    langNav: 'Language',
-  },
-  de: {
-    skip: 'Zum Inhalt springen',
-    nav: [['Gebäude B', '/#zgrada-b'], ['Gebäude A', '/#zgrada-a'], ['Kontakt', '/#kontakt']],
-    call: 'Anrufen',
-    disclaimer: 'Darstellungen sind Visualisierungen; die Wohnungen werden unmöbliert verkauft.',
-    privacy: 'Datenschutz',
-    langNav: 'Sprache',
-  },
-}[lang];
-const langs = [
-  { code: 'hr', href: '/', label: 'Hrvatski' },
-  { code: 'en', href: '/en/', label: 'English' },
-  { code: 'de', href: '/de/', label: 'Deutsch' },
-] as const;
+const skip = { hr: 'Preskoči na sadržaj', en: 'Skip to content', de: 'Zum Inhalt springen' }[lang];
 ---
 
 <!doctype html>
@@ -59,78 +34,29 @@ const langs = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a1416" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/png" href="/img/logo.png" />
+    <meta name="theme-color" content="#0b4a55" />
+    <link rel="icon" type="image/png" href={icon.src} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MP Premium" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={`${SITE_URL}${og.src}`} />
     <meta property="og:locale" content={ogLocale} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline src="/js/theme.js"></script>
   </head>
   <body>
-    <a class="skip" href="#main">{ui.skip}</a>
-    <header class="site-header">
-      <div class="wrap header-row">
-        <a class="brand" href="/">
-          <img src="/img/logo.png" alt="MP Premium" width="900" height="607" />
-          <span aria-hidden="true">MP Premium</span>
-        </a>
-        <nav class="main-nav" aria-label="Glavna navigacija">
-          {ui.nav.map(([label, href]) => <a href={href}>{label}</a>)}
-        </nav>
-        <div class="header-actions">
-          <nav class="lang" aria-label={ui.langNav}>
-            {langs.map((l) => (
-              <a href={l.href} hreflang={l.code} lang={l.code} aria-label={l.label} aria-current={l.code === lang ? 'page' : undefined}>
-                {l.code === 'hr' && (
-                  <svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" focusable="false">
-                    <rect width="24" height="5.34" fill="#ff0000" />
-                    <rect y="5.33" width="24" height="5.34" fill="#ffffff" />
-                    <rect y="10.66" width="24" height="5.34" fill="#171796" />
-                  </svg>
-                )}
-                {l.code === 'en' && (
-                  <svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" focusable="false">
-                    <rect width="24" height="16" fill="#012169" />
-                    <path d="M0 0l24 16M24 0L0 16" stroke="#ffffff" stroke-width="3.2" />
-                    <path d="M0 0l24 16M24 0L0 16" stroke="#c8102e" stroke-width="1.2" />
-                    <path d="M12 0v16M0 8h24" stroke="#ffffff" stroke-width="5.2" />
-                    <path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3" />
-                  </svg>
-                )}
-                {l.code === 'de' && (
-                  <svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" focusable="false">
-                    <rect width="24" height="5.34" fill="#000000" />
-                    <rect y="5.33" width="24" height="5.34" fill="#dd0000" />
-                    <rect y="10.66" width="24" height="5.34" fill="#ffce00" />
-                  </svg>
-                )}
-              </a>
-            ))}
-          </nav>
-          <a class="btn btn-call" href={telHref}>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" /></svg>
-            <span>{ui.call}</span>
-          </a>
-        </div>
-      </div>
-    </header>
+    <a class="skip" href="#main">{skip}</a>
+    <Nav lang={lang} home={home} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>© {site.company.name} · OIB {site.company.oib} · {site.company.address}</p>
-        <p>{ui.disclaimer}</p>
-        <p class="footer-links">
-          <a href="/impressum/">Impressum</a>
-          <a href="/privatnost/">{ui.privacy}</a>
-        </p>
-      </div>
-    </footer>
+    <Footer lang={lang} />
+    {home && <MobileBar />}
+    <slot name="after" />
+    <script>
+      import '../scripts/ui';
+    </script>
   </body>
 </html>

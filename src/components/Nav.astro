@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import Flag from './Flag.astro';
+import Icon from './Icon.astro';
+import logo from '../assets/img/logo.png';
+import { telHref } from '../lib/building';
+
+interface Props { lang: 'hr' | 'en' | 'de'; home: boolean }
+const { lang, home } = Astro.props;
+const p = home ? '' : '/';
+
+const ui = {
+  hr: {
+    links: [
+      ['Zgrada B', 'zgrada-b'], ['Projekt', 'projekt'], ['Zgrada A', 'zgrada-a'], ['Galerija', 'galerija'],
+      ['Kvaliteta', 'kvaliteta'], ['Zašto Biograd', 'biograd'], ['Lokacija', 'lokacija'], ['Pitanja', 'pitanja'], ['Kontakt', 'kontakt'],
+    ],
+    cta: 'Pošalji upit', theme: 'Promijeni svijetlu/tamnu temu', menu: 'Izbornik', main: 'Glavna navigacija', call: 'Nazovite', sub: 'Real Estate · Biograd na Moru', langNav: 'Jezik / Language / Sprache',
+  },
+  en: { links: [['Building B', 'zgrada-b'], ['Building A', 'zgrada-a'], ['Contact', 'kontakt']], cta: 'Send inquiry', theme: 'Toggle light/dark theme', menu: 'Menu', main: 'Main navigation', call: 'Call us', sub: 'Real Estate · Biograd na Moru', langNav: 'Language' },
+  de: { links: [['Gebäude B', 'zgrada-b'], ['Gebäude A', 'zgrada-a'], ['Kontakt', 'kontakt']], cta: 'Anfrage senden', theme: 'Hell/Dunkel umschalten', menu: 'Menü', main: 'Hauptnavigation', call: 'Anrufen', sub: 'Real Estate · Biograd na Moru', langNav: 'Sprache' },
+}[lang];
+const links = ui.links as string[][];
+const langs = [
+  { code: 'hr', href: '/', label: 'Hrvatski' },
+  { code: 'en', href: '/en/', label: 'English' },
+  { code: 'de', href: '/de/', label: 'Deutsch' },
+] as const;
+---
+
+<header class="nav" id="top">
+  <div class="nav-row">
+    <a class="logo" href={home ? '#top' : '/'}>
+      <Image src={logo} alt="MP Premium" width={78} densities={[1, 2]} loading="eager" format="webp" />
+      <span>MP Premium<small>{ui.sub}</small></span>
+    </a>
+    <nav class="nav-links" aria-label={ui.main}>
+      <ul>
+        {links.map(([label, id], i) => (
+          <li class={i === 0 ? 'first' : undefined}><a class={i === 0 ? 'b' : undefined} href={`${p}#${id}`}>{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label={ui.langNav}>
+      {langs.map((l) => (
+        <a href={l.href} hreflang={l.code} lang={l.code} aria-label={l.label} aria-current={l.code === lang ? 'true' : undefined}>
+          <Flag code={l.code} /><span>{l.code.toUpperCase()}</span>
+        </a>
+      ))}
+    </div>
+    <a class="btn btn-sea navcta" href={`${p}#kontakt`}>{ui.cta}</a>
+    <a class="btn btn-call navphone" href={telHref}><Icon name="phone" /><span>{ui.call}</span></a>
+    <button class="iconbtn themebtn" id="themebtn" type="button" aria-label={ui.theme}><Icon name="moon" /></button>
+    <button class="iconbtn menubtn" id="menubtn" type="button" aria-label={ui.menu} aria-expanded="false" aria-controls="mmenu"><Icon name="menu" /></button>
+  </div>
+  <div class="mmenu" id="mmenu">
+    {links.map(([label, id]) => <a class="l" href={`${p}#${id}`}>{label}</a>)}
+    <div class="lang" role="group" aria-label={ui.langNav}>
+      {langs.map((l) => (
+        <a href={l.href} hreflang={l.code} lang={l.code} aria-label={l.label} aria-current={l.code === lang ? 'true' : undefined}>
+          <Flag code={l.code} /><span>{l.code.toUpperCase()}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</header>

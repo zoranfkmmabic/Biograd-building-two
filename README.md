@@ -6,6 +6,7 @@ Stanove prodaje izravno tvrtka **MP PREMIUM REAL ESTATE d.o.o.**, bez agencije.
 
 ## Trenutno stanje
 
+- **Faza 2** – potpuni dizajn početne stranice (hero, projekt, zgrada B s 3D prikazom i tablicom, zgrada A, galerija, kvaliteta, Biograd, karta, pitanja, kontakt, chat). Upit se zasad šalje kroz e-poštu (mailto); pravi obrazac dolazi u Fazi 3. Engleska i njemačka verzija ostaju rezervirana mjesta do Faze 4.
 - **Faza 1** – prva stranica spremna za objavu na Cloudflare Workers (pregledni link). Početna stranica je na hrvatskom; engleska i njemačka verzija su zasad rezervirana mjesta.
 - **Adresa stranice uživo:** https://mp-premium-biograd.mp-premium.workers.dev (privremena, kasnije www.mp-premium.com).
 

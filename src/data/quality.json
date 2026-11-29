@@ -1,0 +1,11 @@
+[
+  { "icon": "brick", "title": "Prava gradnja", "text": "Sve pregrade su zidane opekom, bez gips-kartonskih ploča. Prava cementna žbuka umjesto gipsane. Kamene stepenice." },
+  { "icon": "tile", "title": "Porculan prve klase", "text": "Porculanske pločice dimenzija 120 × 60 cm u cijelom stanu, umjesto keramičkih." },
+  { "icon": "snow", "title": "Klima i podno grijanje", "text": "Klima-uređaj u svakoj prostoriji te podno grijanje u hodniku, WC-ima i dnevnom boravku." },
+  { "icon": "window", "title": "Troslojna stolarija", "text": "Prozori i vrata u antracit boji sa skrivenim šarkama, električne rolete, ugrađeni komarnici i klizne stijene." },
+  { "icon": "bolt", "title": "Izolacija za ljeto i zimu", "text": "Energetski razred {energyClass}. Puna završna stropna ploča i krov od crijepa s 10 cm izolacije. Dimnjak za kamin te odvod nape do krova za svaku kuhinju." },
+  { "icon": "bath", "title": "Kupaonica i dodatni WC", "text": "Potpuno opremljena kupaonica vrhunskih marki Hansgrohe, Kolpa San i Laufen, uz zaseban dodatni WC." },
+  { "icon": "shield", "title": "Sigurnost i privatnost", "text": "Protuprovalna ulazna vrata, video portafon s umjetnom inteligencijom te zid i ograda oko cijele zgrade." },
+  { "icon": "plug", "title": "Spremno za električne automobile", "text": "Priprema za punjače, osvijetljeno parkiralište i dva parkirna mjesta za svaki stan." },
+  { "icon": "handshake", "title": "Izravno od investitora", "text": "Bez agencije i provizije (ušteda oko 2 %). PDV je uključen, a porez na promet nekretnina ne plaćate." }
+]

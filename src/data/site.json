@@ -18,11 +18,16 @@
     "pricePerM2": 4000,
     "earlyDiscountPerM2": 200,
     "discountDeadline": "2027-01-31",
-    "discountDeadlineConfirmed": false
+    "discountDeadlineConfirmed": true
   },
   "plot": {
-    "lat": 43.93569,
-    "lon": 15.45867,
-    "confirmed": false
+    "lat": 43.93278,
+    "lon": 15.46386,
+    "confirmed": true
+  },
+  "buildingA": {
+    "address": "Put Grande 77",
+    "lat": 43.93256,
+    "lon": 15.46386
   }
 }

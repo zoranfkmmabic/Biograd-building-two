@@ -1,0 +1,241 @@
+---
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { buildingBUnits, construction, site } from '../data';
+import type { Unit } from '../data/schema';
+import { asset } from '../lib/images';
+import { discountedPrice, formatEUR, formatM2, price } from '../lib/price';
+import { discountDeadlineText, freeUnits, moveInName } from '../lib/building';
+
+const statusLabel = { slobodno: 'Slobodno', rezervirano: 'Rezervirano', prodano: 'Prodano' } as const;
+const sideLabel = { zapad: 'Zapad', istok: 'Istok' } as const;
+const sideAdj = { zapad: 'zapadna', istok: 'istočna' } as const;
+const defaultUnit = (freeUnits[0] ?? buildingBUnits[0])!.unit;
+const moveInMonth = moveInName(site.buildingB.moveIn);
+
+const m2 = formatM2;
+const eur = (u: Unit) => formatEUR(price(u.area, site));
+
+function chips(u: Unit): { icon: string; text: string; accent?: boolean }[] {
+  const find = (re: RegExp) => u.rooms.find((r) => re.test(r.name));
+  const bedrooms = u.rooms.filter((r) => /^Spava/.test(r.name)).length;
+  const c: { icon: string; text: string; accent?: boolean }[] = [
+    { icon: 'bed', text: `${bedrooms} spavaće sobe` },
+    { icon: 'bath', text: 'Kupaonica' },
+  ];
+  if (u.extraWC) c.push({ icon: 'wc', text: 'Dodatni WC', accent: true });
+  const cov = find(/^Natkrivena/);
+  if (cov) c.push({ icon: 'sun', text: `Natkrivena terasa ${m2(cov.area)}` });
+  const open = find(/^Otvorena/);
+  if (open) c.push({ icon: 'sun', text: `Otvorena terasa ${m2(open.area)}` });
+  if (u.garden) c.push({ icon: 'leaf', text: `Privatni vrt ${m2(u.garden)}` });
+  if (u.floor === 2) c.push({ icon: 'building', text: 'Najviši kat' });
+  c.push({ icon: 'car', text: '2 parkirna mjesta' });
+  return c;
+}
+
+function roomRows(u: Unit): [string, string][] {
+  const rows: [string, string][] = [];
+  for (const r of u.rooms) {
+    rows.push([r.name, m2(r.area)]);
+    if (r.name === 'Kupaonica' && u.extraWC) rows.push(['Dodatni WC', '✓']);
+  }
+  if (u.garden) rows.push(['Vrt', m2(u.garden)]);
+  rows.push(['Parking', '2 mjesta']);
+  return rows;
+}
+
+// Fasada (SVG, renderira se na poslužitelju; ostaje ako WebGL nije dostupan)
+const X0 = 60, W = 420, FH = 110, Y0 = 60;
+const facadeUnits = buildingBUnits.map((u) => {
+  const x = X0 + (u.side === 'zapad' ? 0 : W / 2);
+  const y = Y0 + (2 - u.floor) * FH;
+  return { u, x, y };
+});
+
+const planFull = Object.fromEntries(
+  await Promise.all(
+    freeUnits.map(async (u) => [u.unit, u.floorPlan ? (await getImage({ src: asset(u.floorPlan), format: 'webp', quality: 90 })).src : ''] as const),
+  ),
+);
+const constructionMonth = construction.dateLabel;
+---
+
+<section class="band bb" id="zgrada-b" aria-labelledby="zb-h">
+  <div class="wrap">
+    <div class="bhead" data-reveal>
+      <div>
+        <span class="tag tag-sea">Zgrada B · nova</span>
+        <h2 id="zb-h">Isti stanovi, nova zgrada. Odaberite svoj dom.</h2>
+        <p class="lead">
+          Zgrada B ponavlja dokazani raspored prve zgrade, a donosi i jedno poboljšanje: <b>dodatni WC u svakom stanu</b>.
+          Dva stana u prizemlju imaju velike privatne vrtove, a na svakom katu su dva stana s terasom. Okrenite 3D model,
+          otvorite ga po etažama i kliknite na stan.
+        </p>
+      </div>
+      <div class="price">{formatEUR(site.pricing.pricePerM2)}/m²<small>PDV uključen · useljenje {moveInMonth}</small></div>
+    </div>
+
+    <div class="bgrid">
+      <div class="bgrid-left">
+        <div class="viewer" id="v3d" hidden>
+          <div class="stage" role="group" aria-label="3D prikaz zgrade B. Povucite za okretanje, kliknite na stan. Za tipkovnicu koristite tablicu stanova ispod."></div>
+          <div class="modes" role="group" aria-label="Način prikaza">
+            <button type="button" data-mode="out" aria-pressed="true">Izvana</button>
+            <button type="button" data-mode="cut" aria-pressed="false">Po etažama</button>
+          </div>
+          <p class="hint">Povucite za okretanje · kliknite na stan · ilustrativni 3D prikaz</p>
+        </div>
+        <div id="fallback" data-3d-fallback>
+          <div class="facade">
+            <svg id="fac" viewBox="0 0 560 470" role="group" aria-label="Pročelje zgrade B, odaberite stan">
+              <rect x={X0 - 14} y="18" width={W + 28} height="48" rx="6" fill="#5f6b6d" />
+              <polygon points={`${X0 - 30},${Y0 + 6} ${X0 + W / 2},14 ${X0 + W + 30},${Y0 + 6}`} fill="#6f7b7d" />
+              {facadeUnits.map(({ u, x, y }) => (
+                <g
+                  class={`unit ${u.status === 'prodano' ? 'is-sold' : 'is-free'}${u.unit === defaultUnit ? ' sel' : ''}`}
+                  tabindex="0"
+                  role="button"
+                  aria-pressed={u.unit === defaultUnit ? 'true' : 'false'}
+                  aria-label={`Stan ${u.unit}, ${u.floorLabel}, ${sideLabel[u.side].toLowerCase()}, ${statusLabel[u.status].toLowerCase()}`}
+                  data-pick={u.unit}
+                >
+                  <rect class="f" x={x + 6} y={y + 6} width={W / 2 - 12} height={FH - 12} rx="8" />
+                  <rect class="win" x={x + 24} y={y + 22} width="34" height="46" rx="3" />
+                  <rect class="win" x={x + W / 2 - 58} y={y + 22} width="34" height="46" rx="3" />
+                  <text class="t1" x={x + W / 4} y={y + 50} text-anchor="middle">{u.unit}</text>
+                  <text class="t2" x={x + W / 4} y={y + 76} text-anchor="middle">{u.status === 'prodano' ? 'PRODANO' : eur(u)}</text>
+                </g>
+              ))}
+              <rect x={X0 - 14} y={Y0 + 3 * FH} width={W + 28} height="10" fill="#5f6b6d" />
+              <path d={`M${X0 + W + 80} ${Y0 + 3 * FH - 40} H${X0 + W + 22}`} stroke="#17b0a7" stroke-width="5" stroke-linecap="round" />
+              <path d={`M${X0 + W + 36} ${Y0 + 3 * FH - 52} L${X0 + W + 20} ${Y0 + 3 * FH - 40} L${X0 + W + 36} ${Y0 + 3 * FH - 28}`} fill="none" stroke="#17b0a7" stroke-width="5" stroke-linecap="round" />
+              <text x={X0 + W + 56} y={Y0 + 3 * FH - 56} text-anchor="middle" class="entr">ULAZ</text>
+              <text x={X0 + W / 4} y={Y0 + 3 * FH + 42} text-anchor="middle" class="dir">← zapad</text>
+              <text x={X0 + (3 * W) / 4} y={Y0 + 3 * FH + 42} text-anchor="middle" class="dir">istok →</text>
+            </svg>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="lg-free"></i>Slobodno</span>
+          <span><i class="lg-sold"></i>Prodano</span>
+          <span><i class="lg-sel"></i>Odabrano</span>
+        </div>
+      </div>
+
+      <div class="details" id="det" aria-live="polite">
+        {buildingBUnits.map((u) => (
+          <div class="detail" data-detail={u.unit} hidden={u.unit !== defaultUnit}>
+            <span class={`st ${u.status}`}>{statusLabel[u.status]}</span>
+            <h3>Zgrada B · Stan {u.unit}</h3>
+            <p class="dmeta">{u.floorLabel} · {sideAdj[u.side]} strana · {m2(u.area)}</p>
+            {u.status === 'prodano' ? (
+              <p class="big big-sold">Prodano</p>
+            ) : (
+              <>
+                <p class="big">{eur(u)}</p>
+                <p class="dmeta small">{m2(u.area)} × {formatEUR(site.pricing.pricePerM2)}/m²</p>
+              </>
+            )}
+            <ul class="chips">
+              {chips(u).map((c) => <li class={c.accent ? 'new' : undefined}><Icon name={c.icon} />{c.text}</li>)}
+            </ul>
+            <ul class="rooms">
+              {roomRows(u).map(([n, v]) => <li><span>{n}</span><b>{v}</b></li>)}
+            </ul>
+            {u.description && <p class="ddesc">{u.description}</p>}
+            {u.status !== 'prodano' && <a class="btn btn-sea" href="#kontakt" data-ask={u.unit}>Pošalji upit za {u.unit}</a>}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="tbl" data-reveal>
+      <table>
+        <caption class="sr-only">Stanovi u zgradi B. Odaberite redak za prikaz detalja.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Stan</th>
+            <th scope="col">Etaža</th>
+            <th scope="col" class="hide-s">Strana</th>
+            <th scope="col" class="n">Površina</th>
+            <th scope="col" class="n">Cijena</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {buildingBUnits.map((u) => (
+            <tr data-unit-row={u.unit} data-pick={u.unit} data-status={u.status} data-floor={u.floor} data-side={u.side} class={u.status === 'prodano' ? 'sold' : undefined}>
+              <th scope="row"><button type="button" class="rowbtn" data-pick={u.unit} aria-pressed={u.unit === defaultUnit ? 'true' : 'false'} aria-label={`Odaberi stan ${u.unit}`}>{u.unit}</button></th>
+              <td>{u.floorLabel}</td>
+              <td class="hide-s">{sideLabel[u.side]}</td>
+              <td class="n">{m2(u.area)}</td>
+              <td class="n" data-price>{u.status === 'prodano' ? '—' : eur(u)}</td>
+              <td><span class={`pill ${u.status === 'prodano' ? 'no' : u.status === 'rezervirano' ? 'q' : 'ok'}`}>{statusLabel[u.status]}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards" data-reveal>
+      {freeUnits.map((u) => (
+        <article class="card" id={`stan-${u.unit.toLowerCase()}`} data-unit={u.unit} data-pick={u.unit}>
+          <div class="card-body">
+            <p class="card-meta">{u.floorLabel} · {sideLabel[u.side]} · {m2(u.area)}</p>
+            <h3>Stan {u.unit} <span class="pill ok">Slobodno</span></h3>
+            <p class="card-price" data-card-price>{eur(u)}</p>
+            <p class="card-discount">
+              uz uplatu 50 % do {discountDeadlineText}: <strong data-card-discount>{formatEUR(discountedPrice(u.area, site))}</strong>
+            </p>
+            {u.extraWC && <p class="highlight">Dodatni WC</p>}
+            <p>{u.description}</p>
+            <ul class="rooms">
+              {roomRows(u).map(([n, v]) => <li><span>{n}</span><b>{v}</b></li>)}
+            </ul>
+            <a class="btn btn-sea" href="#kontakt" data-ask={u.unit}>Pošalji upit za {u.unit}</a>
+          </div>
+          {u.floorPlan && (
+            <a class="plan-link" href={planFull[u.unit]} target="_blank" rel="noopener" aria-label={`Tlocrt stana ${u.unit} u punoj veličini (otvara se u novoj kartici)`}>
+              <Photo
+                file={u.floorPlan}
+                alt={`Tlocrt stana ${u.unit}, ${u.floorLabel.toLowerCase()}, ${sideLabel[u.side].toLowerCase()}, ${m2(u.area)}`}
+                sizes="(min-width: 60rem) 380px, 90vw"
+                widths={[375, 750]}
+                quality={90}
+              />
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <div class="build" data-reveal>
+      <h3>Zgrada B danas</h3>
+      <p>
+        Stvarne fotografije gradilišta iz <time datetime={construction.dateIso}>{constructionMonth}</time> Prizemlje je
+        izliveno i ozidano, a slijedi ploča prvog kata. Useljenje je planirano za {moveInMonth}
+      </p>
+      <div class="trio">
+        {construction.photos.map((p) => (
+          <figure>
+            <Photo file={p.file} alt={p.alt} sizes="(min-width: 60rem) 380px, 90vw" widths={[400, 800, 1200]} />
+            <figcaption><time datetime={construction.dateIso}>{constructionMonth}</time> · {p.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <p class="note">
+      <b>Popust {formatEUR(site.pricing.earlyDiscountPerM2)}/m²</b> uz uplatu 50 % cijene do {discountDeadlineText} Cijena je
+      izračunata kao ukupna površina stana × {formatEUR(site.pricing.pricePerM2)}/m², PDV je uključen. Svaki stan uključuje 2
+      parkirna mjesta. Stanovi se prodaju nenamješteni, a na slikama je prikazan prijedlog uređenja. Ostatak se može platiti
+      i kreditom; kupnja samo kreditom ide bez popusta, jer banka isplaćuje tek nakon uporabne dozvole.
+    </p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/zgrada-b';
+</script>
