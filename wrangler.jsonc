@@ -5,6 +5,8 @@
   "workers_dev": true,
   "preview_urls": true,
   "observability": { "enabled": true },
+  // Potrebno za `npx wrangler preview` (link za pregled svakog Pull Requesta).
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
