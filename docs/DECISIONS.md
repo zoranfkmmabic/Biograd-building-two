@@ -1,0 +1,62 @@
+# Decisions log
+
+Every decision the owner makes is recorded here, newest first.
+
+## 2026-11-29 — Round 1g (realism + globe map)
+
+| # | Question | Decision |
+|---|---|---|
+| 21 | 3D realism | Owner asked for more realism (incl. olives). Rule: **layout of the approved 16:41 model is final**; only materials, light, textures and plants' look may change. Backup of the approved file kept. |
+| 22 | Location map | Add a **globe-to-plot map** in "Lokacija": starts as Earth globe, flies down to the plot; Karta/Satelit toggle; markers for Soline, centre, Dalmaland, Marina Kornati. Built in the mockup with MapLibre + OpenFreeMap. |
+| 23 | Exact plot location | **Open.** Krešimira Ćosića is not yet in OpenStreetMap; pin is approximate (centre of Put Grande, 43.93569, 15.45867). Owner to send a Google Maps pin. |
+| 24 | Satellite imagery licence | Esri imagery in the mockup is **not allowed for a commercial site**. Before launch choose a licensed provider (e.g. MapTiler or Mapbox account). Decide in Phase 4. |
+
+## 2026-11-29 — Round 1f (true source of the prototype)
+
+| # | Question | Decision |
+|---|---|---|
+| 20 | Which prototype is the base | The **latest prototype is the local folder `C:\Users\Karlo\Downloads\biograd-zgrada-b`** (last change 28 Nov 2026, 16:41), NOT GitHub `Biograd-zgrada-2` (stops at 15:22). It has the owner-approved 3D (north parking, walls, west olive grove) and **floor plans `img/tlocrt-s1…s6.webp`**. Phase 0 imports from this folder. Its 3D replaces the rejected Sonnet rework (decision 19 layout is already in it). |
+
+## 2026-11-29 — Round 1e (3D site layout)
+
+| # | Question | Decision |
+|---|---|---|
+| 19 | 3D grounds | Parking on the **north** side. Wall around the whole plot, open only at entrances. **Two rows of realistic ~15-year-old olive trees on the west**, right inside the outer wall. Gate positions assumed on the east side, to be confirmed by owner. |
+
+## 2026-11-29 — Round 1d (design, address, company)
+
+| # | Question | Decision |
+|---|---|---|
+| 15 | Company data | Confirmed by owner: MP PREMIUM REAL ESTATE d.o.o., OIB 05803266844, Zagrebačka 93, Voloder. **Do NOT show the director's or any person's name** on the site. |
+| 16 | Final address | **www.mp-premium.com** (replaces the old site). Needs the administrator who manages mojsite.com; do it when they are free. |
+| 17 | Launch address until then | Free Cloudflare address (`…workers.dev`). Switch to www.mp-premium.com later. |
+| 18 | Design | Use the **new prototype design** (more attractive, sells better), but keep the **old MP Premium logo** and the **old font (Inter)**. Inter replaces Fraunces + Manrope from §7. Colours, layout and features follow the new design. |
+
+## 2026-11-29 — Round 1c (buyer details, domain, launch)
+
+| # | Question | Decision |
+|---|---|---|
+| 8 | Lift | No lift. **Do not mention lifts anywhere.** |
+| 9 | Language of replies | Croatian and English only. DE pages say "we reply in English or Croatian". |
+| 10 | Energy class | **A+** |
+| 11 | Domain / old site | New site **replaces** the old www.mp-premium.com, which will be switched off. It should look like the old site, so visitors notice no break. Exact address pending (see open questions). Email info@mp-premium.com (mail.mp-premium.com at mojsite.com) must keep working. |
+| 12 | Key/cleaning/rental service | Not offered. Do not mention. |
+| 13 | Company data | See decision 15 (confirmed, no personal names). |
+| 14 | Floor plans | Owner sends later. Launch without them; add in an update. |
+
+## 2026-11-29 — Round 1b (languages and buyers)
+
+| # | Question | Decision |
+|---|---|---|
+| 6 | Languages | **Trilingual: HR (default), EN, DE**, with flag icons. All three in launch v1.0. Replaces decision 1 (HR + EN only). |
+| 7 | Target buyers | Upper-middle class from Zagreb; Croatian returnees from the EU (mostly Germany, Austria); pensioners from Germany and Austria. Content adapted (see FOUNDATIONS §1.1). |
+
+## 2026-11-29 — Round 1 (setup)
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | Language | Talk to the owner in English. Website in Croatian, **plus an English version, switched with a flag icon (EN) in the header**. English moves into launch v1.0. German stays later. |
+| 2 | Enforcing "merge only when CI is green" | Make the GitHub repo **public** (free) and turn on a branch protection rule. Owner switches visibility themselves. |
+| 3 | Cloudflare account | Owner has none. Create one in Phase 1 (I give exact steps). |
+| 4 | Domain | `zgradab.mp-premium.com`. Note: the DNS for mp-premium.com is at **mojsite.com** (ns1/ns2.mojsite.com). Connecting the subdomain needs access to that account (Phase 4). |
+| 5 | Unit status | Building B: S1–S3 sold, **S4, S5, S6 free**, none reserved. **Building A: all 6 sold.** |
