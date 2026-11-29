@@ -1,15 +1,42 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mp-premium-biograd",
+  // Adapter @astrojs/cloudflare: pri `npm run build` Astro generira dist/server/wrangler.json
+  // (main = dist/server/entry.mjs, assets = dist/client) i `wrangler deploy` ga automatski koristi.
+  "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "preview_urls": true,
   "observability": { "enabled": true },
-  // Potrebno za `npx wrangler preview` (link za pregled svakog Pull Requesta).
-  "previews": {},
   "assets": {
-    "directory": "./dist",
+    "directory": "./dist/client",
     "not_found_handling": "404-page"
+  },
+  "vars": {
+    // Jedino mjesto s adresom za provjeru Origin zaglavlja (mora odgovarati src/config.ts).
+    "SITE_URL": "https://mp-premium-biograd.mp-premium.workers.dev",
+    // "true" tek kad je u Resendu potvrđena domena (inače Resend odbija slanje kupcu).
+    "SEND_BUYER_COPY": "false"
+  },
+  // Baza upita (D1). Bez database_id: `wrangler deploy` (Workers Builds) je sam napravi pri prvom deployu
+  // (automatsko osiguravanje resursa). Tablice stvara `npm run deploy` (migracije u migrations/).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mp-premium-leads",
+      "jurisdiction": "eu",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Potrebno za `npx wrangler preview` (link za pregled svakog Pull Requesta).
+  // Pregledi NE nasljeđuju produkcijske postavke: nemaju D1 (nikad ne diraju produkcijsku bazu),
+  // pa upiti iz pregleda samo šalju e-poštu (ako su postavljene tajne u "Previews Base").
+  "previews": {
+    "vars": {
+      "SITE_URL": "https://mp-premium-biograd.mp-premium.workers.dev",
+      "SEND_BUYER_COPY": "false"
+    }
   }
-  // Tajne (TURNSTILE_SECRET, NOTIFY_EMAIL) se NE upisuju ovdje: `wrangler secret put` ili Cloudflare nadzorna ploča.
+  // Tajne (TURNSTILE_SECRET, RESEND_API_KEY, NOTIFY_EMAIL, MAIL_FROM, IP_SALT) se NE upisuju ovdje:
+  // Cloudflare nadzorna ploča (Settings > Variables and secrets) ili `wrangler secret put`. Vidi SETUP_PHASE3.md.
 }

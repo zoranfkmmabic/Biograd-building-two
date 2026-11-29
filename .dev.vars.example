@@ -1,8 +1,25 @@
 # Kopirajte u .dev.vars (datoteka je u .gitignore) za lokalni razvoj s `wrangler dev`.
-# U produkciji ove vrijednosti idu kao tajne: `npx wrangler secret put TURNSTILE_SECRET`.
+# U produkciji ove vrijednosti idu kao tajne (Cloudflare nadzorna ploča ili `npx wrangler secret put IME`).
+# NIKAD ne upisujte prave tajne u ovu datoteku ni u Git.
 
-# Cloudflare Turnstile secret key (faza 3: zaštita obrasca od spama)
-TURNSTILE_SECRET=
+# Cloudflare Turnstile secret key. Ovo je Cloudflareov probni ključ koji uvijek prolazi (samo za lokalni razvoj i preglede).
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
 
-# E-adresa na koju stižu upiti (faza 3)
+# Resend API ključ (počinje s "re_"). Prazno = e-pošta se preskače, upit se i dalje sprema u bazu.
+RESEND_API_KEY=
+
+# E-adresa na koju stižu upiti. Dok domena nije potvrđena u Resendu, mora biti adresa vlasnika Resend računa.
 NOTIFY_EMAIL=
+
+# Pošiljatelj. Prazno = "MP Premium <onboarding@resend.dev>" (Resendov probni pošiljatelj).
+MAIL_FROM=
+
+# "true" tek kad je u Resendu potvrđena domena: kupac dobiva potvrdu s sažetkom upita.
+SEND_BUYER_COPY=false
+
+# Nasumičan niz (npr. 32 znaka) za dnevnu "sol" pri hashiranju IP adresa.
+IP_SALT=
+
+# Javni ključ widgeta (nije tajna; ide u Build variables pri izgradnji, ne u .dev.vars).
+# Bez njega koristi se probni ključ 1x00000000000000000000AA:
+#   PUBLIC_TURNSTILE_SITE_KEY=

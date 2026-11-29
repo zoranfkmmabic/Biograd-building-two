@@ -11,6 +11,8 @@ const t = {
   en: { h: 'Contact', lead: 'We sell directly, with no agency.', note: 'We answer inquiries in Croatian and English.', phone: 'Phone', mail: 'Email' },
   de: { h: 'Kontakt', lead: 'Wir verkaufen direkt, ohne Makler.', note: 'Wir antworten gerne auf Englisch oder Kroatisch.', phone: 'Telefon', mail: 'E-Mail' },
 }[lang];
+// Javni ključ (smije biti u HTML-u). Bez postavke: Cloudflareov probni ključ koji uvijek prolazi (lokalno i pregledi).
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
 const wa = `https://wa.me/${site.contact.whatsapp}`;
 ---
 
@@ -32,43 +34,61 @@ const wa = `https://wa.me/${site.contact.whatsapp}`;
         <p class="note">{t.note}</p>
       </div>
 
-      <form id="frm" class="inquiry" data-email={site.contact.email} autocomplete="on">
+      <form id="frm" class="inquiry" data-email={site.contact.email} data-sitekey={turnstileKey} action="/api/inquiry" method="post" autocomplete="on" novalidate>
         <h3>Pošaljite upit</h3>
-        <label for="nm">Ime i prezime
-          <input id="nm" name="name" required autocomplete="name" />
-        </label>
-        <label for="ct">E-pošta ili telefon
-          <input id="ct" name="contact" required autocomplete="email" inputmode="email" />
-        </label>
-        <label for="pick">Stan koji vas zanima
-          <select id="pick" name="unit">
-            {freeUnits.map((u) => <option value={u.unit}>{u.unit} · {u.floorLabel} · {formatEUR(price(u.area, site))}</option>)}
-            <option value="">Nisam siguran</option>
-          </select>
-        </label>
-        <label for="tm">Kada vas najlakše nazvati?
-          <select id="tm" name="time">
-            <option value="">Svejedno</option>
-            <option value="ujutro">Ujutro</option>
-            <option value="poslijepodne">Poslijepodne</option>
-            <option value="navečer">Navečer</option>
-          </select>
-        </label>
-        <label for="msg">Poruka
-          <textarea id="msg" name="message" rows="4"></textarea>
-        </label>
-        <label class="check" for="va">
-          <input id="va" name="viewA" type="checkbox" />
-          <span>Želim razgledati zgradu A</span>
-        </label>
-        <label class="check" for="gdpr">
-          <input id="gdpr" name="consent" type="checkbox" required />
-          <span>Slažem se da MP Premium obrađuje moje podatke radi odgovora na upit (<a href="/privatnost/">Privatnost</a>).</span>
-        </label>
-        <button class="btn btn-sea" type="submit">Pripremi upit</button>
-        <div class="ok-msg" id="ok" hidden></div>
-        <noscript><p class="note">Za slanje upita bez JavaScripta pišite na {site.contact.email} ili nazovite {site.contact.phone}.</p></noscript>
-        <p class="note">Upit se priprema u vašem programu za e-poštu.</p>
+        <div id="frm-fields" class="fields">
+          <p class="ferr form-err" id="frm-err" role="alert" tabindex="-1" hidden></p>
+          <label for="nm">Ime i prezime
+            <input id="nm" name="name" required autocomplete="name" maxlength="100" aria-describedby="nm-err" />
+            <span class="ferr" id="nm-err" hidden></span>
+          </label>
+          <label for="ct">E-pošta ili telefon
+            <input id="ct" name="contact" required autocomplete="email" inputmode="email" maxlength="254" aria-describedby="ct-err" />
+            <span class="ferr" id="ct-err" hidden></span>
+          </label>
+          <label for="pick">Stan koji vas zanima
+            <select id="pick" name="unit">
+              {freeUnits.map((u) => <option value={u.unit}>{u.unit} · {u.floorLabel} · {formatEUR(price(u.area, site))}</option>)}
+              <option value="Nisam siguran">Nisam siguran</option>
+            </select>
+          </label>
+          <label for="tm">Kada vas najlakše nazvati?
+            <select id="tm" name="time">
+              <option value="">Svejedno</option>
+              <option value="ujutro">Ujutro</option>
+              <option value="poslijepodne">Poslijepodne</option>
+              <option value="navečer">Navečer</option>
+            </select>
+          </label>
+          <label for="msg">Poruka
+            <textarea id="msg" name="message" rows="4" maxlength="2000" aria-describedby="msg-err"></textarea>
+            <span class="ferr" id="msg-err" hidden></span>
+          </label>
+          <label class="check" for="va">
+            <input id="va" name="viewA" type="checkbox" />
+            <span>Želim razgledati zgradu A</span>
+          </label>
+          <label class="check" for="gdpr">
+            <input id="gdpr" name="consent" type="checkbox" required aria-describedby="gdpr-err" />
+            <span>Slažem se da MP Premium obrađuje moje podatke radi odgovora na upit (<a href="/privatnost/">Privatnost</a>).</span>
+          </label>
+          <span class="ferr" id="gdpr-err" hidden></span>
+          <!-- Zamka za botove: skrivena od ljudi i čitača zaslona. -->
+          <div class="hp" aria-hidden="true">
+            <label for="web">Web stranica (ne popunjavajte)
+              <input id="web" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+          <div id="ts" class="ts-box" aria-label="Provjera da niste robot"></div>
+          <span class="ferr" id="ts-err" hidden></span>
+          <button class="btn btn-sea" type="submit" id="send">Pošaljite upit</button>
+          <noscript><p class="note">Za slanje upita bez JavaScripta pišite na {site.contact.email} ili nazovite {site.contact.phone}.</p></noscript>
+          <p class="note">Ili nam pišite izravno na <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> ili nazovite <a href={telHref}>{site.contact.phone}</a>.</p>
+        </div>
+        <div class="ok-msg" id="ok" role="status" tabindex="-1" hidden>
+          <p><strong>Hvala! Vaš upit je zaprimljen.</strong> Javit ćemo vam se u najkraćem roku, najčešće unutar 24 sata.</p>
+          <p>Ili nam pišite izravno na <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> ili nazovite <a href={telHref}>{site.contact.phone}</a>.</p>
+        </div>
       </form>
     </div>
   </section>

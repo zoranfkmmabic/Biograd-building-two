@@ -1,9 +1,9 @@
 # Sigurnosna zaglavlja (Cloudflare Workers Static Assets).
 # CSP: stilovi su u zasebnoj datoteci (astro.config.mjs: inlineStylesheets "never"), pa NE treba 'unsafe-inline'.
 # Faza 2: karta (MapLibre) treba tiles.openfreemap.org (stil, pločice, fontovi, sprite) u connect-src i img-src te radnika iz blob:.
-# Three.js (3D) ne treba ništa dodatno (tekstura se crta lokalno). Kasnije faze (Turnstile) proširuju CSP uz najuže moguće izvore.
+# Three.js (3D) ne treba ništa dodatno (tekstura se crta lokalno). Faza 3: Cloudflare Turnstile treba samo challenges.cloudflare.com u script-src, frame-src i connect-src.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://challenges.cloudflare.com; worker-src 'self' blob:; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

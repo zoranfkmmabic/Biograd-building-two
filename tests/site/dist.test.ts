@@ -5,7 +5,7 @@ import { buildingBUnits, site } from '../../src/data';
 import { discountedPrice, formatEUR, formatM2, price } from '../../src/lib/price';
 import { areaBreakdown } from '../../src/lib/areas';
 
-const DIST = resolve(process.cwd(), 'dist');
+const DIST = resolve(process.cwd(), 'dist', 'client');
 const TEXT_EXT = new Set(['.html', '.css', '.js', '.mjs', '.json', '.txt', '.xml', '.svg', '.webmanifest', '.map']);
 
 function walk(dir: string): string[] {
