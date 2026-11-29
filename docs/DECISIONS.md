@@ -2,6 +2,13 @@
 
 Every decision the owner makes is recorded here, newest first.
 
+## 2026-11-29 — Release 0.2.0 (Phase 2 live)
+
+| # | Question | Decision |
+|---|---|---|
+| 31 | Phase 2 | Full design approved by owner and live. Map without satellite until a licensed provider is chosen (decision 24). |
+| 32 | Copy audit (Opus) | Removed claims not backed by docs: pool/jacuzzi/barbecue, "endless" terraces, "Zgrada A useljena", "planned recreation areas", implied value rise. **Open for owner:** confirm any of these to restore them; S5/S6 view; meta description "privatni vrtovi" (free units have no garden). |
+
 ## 2026-11-29 — Round 2a (confirmed facts)
 
 | # | Question | Decision |
