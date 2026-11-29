@@ -2,7 +2,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, normalize, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildingBUnits, site } from '../../src/data';
-import { discountedPrice, formatEUR, price } from '../../src/lib/price';
+import { discountedPrice, formatEUR, formatM2, price } from '../../src/lib/price';
+import { areaBreakdown } from '../../src/lib/areas';
 
 const DIST = resolve(process.cwd(), 'dist', 'client');
 const TEXT_EXT = new Set(['.html', '.css', '.js', '.mjs', '.json', '.txt', '.xml', '.svg', '.webmanifest', '.map']);
@@ -113,6 +114,30 @@ describe('stranice i sadržaj (Faza 1)', () => {
       expect(card).toContain('Dodatni WC');
       expect(card).toMatch(/<img[^>]*alt="Tlocrt/);
     }
+  });
+
+  it('kartice slobodnih stanova prikazuju razradu površina i prodajnu površinu', () => {
+    const html = nbsp(read('index.html'));
+    for (const u of buildingBUnits.filter((x) => x.status === 'slobodno')) {
+      const start = html.indexOf(`<article class="card" id="stan-${u.unit.toLowerCase()}"`);
+      const card = html.slice(start, html.indexOf('</article>', start));
+      expect(card).toContain('Ukupno neto (unutra)');
+      expect(card).toContain(nbsp(formatM2(u.netArea ?? 0)));
+      expect(card).toContain('Prodajna površina');
+      expect(card).toContain('Udio u parkingu i okolišu');
+      expect(card).toContain(nbsp(formatM2(areaBreakdown(u).shareParkingSurroundings)));
+      expect(card).toContain('+ udio u parkingu i okolišu.');
+      for (const o of areaBreakdown(u).outdoor) expect(card).toContain(nbsp(`${formatM2(o.area)} × ${o.coefficient.toFixed(2).replace('.', ',')} = ${formatM2(o.weighted)}`));
+      expect(card).toContain(nbsp(formatM2(u.area)));
+      expect(card).toContain('Tlocrt iz arhitektonskog projekta');
+      for (const r of u.rooms) expect(card).toContain(nbsp(formatM2(r.area)));
+    }
+  });
+
+  it('Zgrada B ima galeriju nacrta cijele zgrade', () => {
+    const html = read('index.html');
+    expect(html).toContain('id="nacrti-zgrade"');
+    expect(html.match(/class="dr-open"/g) ?? []).toHaveLength(3);
   });
 
   it('prodani stanovi u tablici nemaju cijenu, samo pill „Prodano”', () => {

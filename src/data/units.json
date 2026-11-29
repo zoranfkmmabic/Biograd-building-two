@@ -6,42 +6,59 @@
     "floor": 0,
     "floorLabel": "Prizemlje",
     "side": "zapad",
-    "area": 99.08,
+    "area": 89.22,
+    "netArea": 60.47,
     "status": "prodano",
     "extraWC": true,
-    "garden": 132.6,
+    "garden": null,
     "rooms": [
       {
-        "name": "Ulaz/hodnik",
-        "area": 3.9
+        "code": "S1.1",
+        "name": "Ulaz",
+        "area": 5.46
       },
       {
-        "name": "Dnevni boravak",
-        "area": 27.6
+        "code": "S1.2",
+        "name": "WC",
+        "area": 2.75
       },
       {
+        "code": "S1.3",
+        "name": "Soba",
+        "area": 10.92
+      },
+      {
+        "code": "S1.4",
         "name": "Kupaonica",
         "area": 4.5
       },
       {
-        "name": "Spavaća soba 1",
-        "area": 10.9
+        "code": "S1.5",
+        "name": "Soba",
+        "area": 11.42
       },
       {
-        "name": "Spavaća soba 2",
-        "area": 11.4
-      },
-      {
-        "name": "Natkrivena terasa",
-        "area": 11.3
-      },
-      {
-        "name": "Otvorena terasa",
-        "area": 5.1
+        "code": "S1.6",
+        "name": "Dnevni prostor",
+        "area": 25.42
       }
     ],
-    "description": "Prostran stan u prizemlju s natkrivenom i otvorenom terasom te bujnim privatnim vrtom, idealnim za bazen ili dječju igru.",
-    "floorPlan": "/img/tlocrt-s1.webp"
+    "outdoor": [
+      {
+        "code": "S1.7",
+        "name": "Natkrivena terasa",
+        "area": 11.26,
+        "coefficient": 0.5
+      },
+      {
+        "code": "S1.8",
+        "name": "Nenatkrivena terasa",
+        "area": 5.14,
+        "coefficient": 0.25
+      }
+    ],
+    "description": "Stan u prizemlju s natkrivenom i nenatkrivenom terasom i izlazom na uređeni vrt parcele.",
+    "floorPlan": "/img/tlocrt-b-s1.webp"
   },
   {
     "id": "B-S2",
@@ -50,42 +67,59 @@
     "floor": 0,
     "floorLabel": "Prizemlje",
     "side": "istok",
-    "area": 86.48,
+    "area": 83.33,
+    "netArea": 59.07,
     "status": "prodano",
     "extraWC": true,
-    "garden": 180.1,
+    "garden": null,
     "rooms": [
       {
-        "name": "Ulaz/hodnik",
-        "area": 3.9
+        "code": "S2.1",
+        "name": "Ulaz",
+        "area": 5.46
       },
       {
-        "name": "Dnevni boravak",
-        "area": 26.2
+        "code": "S2.2",
+        "name": "WC",
+        "area": 2.75
       },
       {
+        "code": "S2.3",
+        "name": "Soba",
+        "area": 10.92
+      },
+      {
+        "code": "S2.4",
         "name": "Kupaonica",
         "area": 4.5
       },
       {
-        "name": "Spavaća soba 1",
-        "area": 10.9
+        "code": "S2.5",
+        "name": "Soba",
+        "area": 11.42
       },
       {
-        "name": "Spavaća soba 2",
-        "area": 11.4
-      },
-      {
-        "name": "Natkrivena terasa",
-        "area": 9.9
-      },
-      {
-        "name": "Otvorena terasa",
-        "area": 6.5
+        "code": "S2.6",
+        "name": "Dnevni prostor",
+        "area": 24.02
       }
     ],
-    "description": "Stan u prizemlju s najvećim vrtom u zgradi i dnevnim boravkom savršenim za druženje.",
-    "floorPlan": "/img/tlocrt-s2.webp"
+    "outdoor": [
+      {
+        "code": "S2.7",
+        "name": "Natkrivena terasa",
+        "area": 9.88,
+        "coefficient": 0.5
+      },
+      {
+        "code": "S2.8",
+        "name": "Nenatkrivena terasa",
+        "area": 5.14,
+        "coefficient": 0.25
+      }
+    ],
+    "description": "Stan u prizemlju s natkrivenom i nenatkrivenom terasom i izlazom na uređeni vrt parcele.",
+    "floorPlan": "/img/tlocrt-b-s2.webp"
   },
   {
     "id": "B-S3",
@@ -94,38 +128,53 @@
     "floor": 1,
     "floorLabel": "1. kat",
     "side": "zapad",
-    "area": 65.55,
+    "area": 70.31,
+    "netArea": 60.47,
     "status": "prodano",
     "extraWC": true,
     "garden": null,
     "rooms": [
       {
-        "name": "Ulaz/hodnik",
-        "area": 3.9
+        "code": "S3.1",
+        "name": "Ulaz",
+        "area": 5.46
       },
       {
-        "name": "Dnevni boravak",
-        "area": 27.6
+        "code": "S3.2",
+        "name": "WC",
+        "area": 2.75
       },
       {
+        "code": "S3.3",
+        "name": "Soba",
+        "area": 10.92
+      },
+      {
+        "code": "S3.4",
         "name": "Kupaonica",
         "area": 4.5
       },
       {
-        "name": "Spavaća soba 1",
-        "area": 10.9
+        "code": "S3.5",
+        "name": "Soba",
+        "area": 11.42
       },
       {
-        "name": "Spavaća soba 2",
-        "area": 11.4
-      },
-      {
-        "name": "Natkrivena terasa",
-        "area": 9
+        "code": "S3.6",
+        "name": "Dnevni prostor",
+        "area": 25.42
       }
     ],
-    "description": "Učinkovit i udoban stan na prvom katu s velikim dnevnim boravkom i natkrivenom terasom.",
-    "floorPlan": "/img/tlocrt-s3.webp"
+    "outdoor": [
+      {
+        "code": "S3.7",
+        "name": "Natkriveni balkon",
+        "area": 9.81,
+        "coefficient": 0.5
+      }
+    ],
+    "description": "Učinkovit i udoban stan na prvom katu s dnevnim prostorom i natkrivenim balkonom.",
+    "floorPlan": "/img/tlocrt-b-s3.webp"
   },
   {
     "id": "B-S4",
@@ -134,38 +183,53 @@
     "floor": 1,
     "floorLabel": "1. kat",
     "side": "istok",
-    "area": 63.82,
+    "area": 68.27,
+    "netArea": 59.07,
     "status": "slobodno",
     "extraWC": true,
     "garden": null,
     "rooms": [
       {
-        "name": "Ulaz/hodnik",
-        "area": 3.9
+        "code": "S4.1",
+        "name": "Ulaz",
+        "area": 5.46
       },
       {
-        "name": "Dnevni boravak",
-        "area": 26.2
+        "code": "S4.2",
+        "name": "WC",
+        "area": 2.75
       },
       {
+        "code": "S4.3",
+        "name": "Soba",
+        "area": 10.92
+      },
+      {
+        "code": "S4.4",
         "name": "Kupaonica",
         "area": 4.5
       },
       {
-        "name": "Spavaća soba 1",
-        "area": 10.9
+        "code": "S4.5",
+        "name": "Soba",
+        "area": 11.42
       },
       {
-        "name": "Spavaća soba 2",
-        "area": 11.4
-      },
-      {
-        "name": "Natkrivena terasa",
-        "area": 7.7
+        "code": "S4.6",
+        "name": "Dnevni prostor",
+        "area": 24.02
       }
     ],
-    "description": "Praktičan stan na prvom katu, na istočnoj strani uz ulaz u zgradu, s dvije spavaće sobe i natkrivenom terasom.",
-    "floorPlan": "/img/tlocrt-s4.webp"
+    "outdoor": [
+      {
+        "code": "S4.7",
+        "name": "Natkriveni balkon",
+        "area": 8.51,
+        "coefficient": 0.5
+      }
+    ],
+    "description": "Stan na prvom katu s dnevnim prostorom, dvije sobe i natkrivenim balkonom.",
+    "floorPlan": "/img/tlocrt-b-s4.webp"
   },
   {
     "id": "B-S5",
@@ -174,38 +238,53 @@
     "floor": 2,
     "floorLabel": "2. kat",
     "side": "zapad",
-    "area": 65.55,
+    "area": 70.31,
+    "netArea": 60.47,
     "status": "slobodno",
     "extraWC": true,
     "garden": null,
     "rooms": [
       {
-        "name": "Ulaz/hodnik",
-        "area": 3.9
+        "code": "S5.1",
+        "name": "Ulaz",
+        "area": 5.46
       },
       {
-        "name": "Dnevni boravak",
-        "area": 27.6
+        "code": "S5.2",
+        "name": "WC",
+        "area": 2.75
       },
       {
+        "code": "S5.3",
+        "name": "Soba",
+        "area": 10.92
+      },
+      {
+        "code": "S5.4",
         "name": "Kupaonica",
         "area": 4.5
       },
       {
-        "name": "Spavaća soba 1",
-        "area": 10.9
+        "code": "S5.5",
+        "name": "Soba",
+        "area": 11.42
       },
       {
-        "name": "Spavaća soba 2",
-        "area": 11.4
-      },
-      {
-        "name": "Natkrivena terasa",
-        "area": 9
+        "code": "S5.6",
+        "name": "Dnevni prostor",
+        "area": 25.42
       }
     ],
-    "description": "Stan na vrhu zgrade s pogledom, velikim dnevnim boravkom od 27,6 m² i natkrivenom terasom.",
-    "floorPlan": "/img/tlocrt-s5.webp"
+    "outdoor": [
+      {
+        "code": "S5.7",
+        "name": "Natkriveni balkon",
+        "area": 9.81,
+        "coefficient": 0.5
+      }
+    ],
+    "description": "Stan na drugom katu s dnevnim prostorom i natkrivenim balkonom, uz pristup tavanskom prostoru.",
+    "floorPlan": "/img/tlocrt-b-s5.webp"
   },
   {
     "id": "B-S6",
@@ -214,38 +293,53 @@
     "floor": 2,
     "floorLabel": "2. kat",
     "side": "istok",
-    "area": 63.82,
+    "area": 68.27,
+    "netArea": 59.07,
     "status": "slobodno",
     "extraWC": true,
     "garden": null,
     "rooms": [
       {
-        "name": "Ulaz/hodnik",
-        "area": 3.9
+        "code": "S6.1",
+        "name": "Ulaz",
+        "area": 5.46
       },
       {
-        "name": "Dnevni boravak",
-        "area": 26.2
+        "code": "S6.2",
+        "name": "WC",
+        "area": 2.75
       },
       {
+        "code": "S6.3",
+        "name": "Soba",
+        "area": 10.92
+      },
+      {
+        "code": "S6.4",
         "name": "Kupaonica",
         "area": 4.5
       },
       {
-        "name": "Spavaća soba 1",
-        "area": 10.9
+        "code": "S6.5",
+        "name": "Soba",
+        "area": 11.42
       },
       {
-        "name": "Spavaća soba 2",
-        "area": 11.4
-      },
-      {
-        "name": "Natkrivena terasa",
-        "area": 7.7
+        "code": "S6.6",
+        "name": "Dnevni prostor",
+        "area": 24.02
       }
     ],
-    "description": "Stan na vrhu zgrade s jednostavnim, svijetlim rasporedom i pogledom.",
-    "floorPlan": "/img/tlocrt-s6.webp"
+    "outdoor": [
+      {
+        "code": "S6.7",
+        "name": "Natkriveni balkon",
+        "area": 8.51,
+        "coefficient": 0.5
+      }
+    ],
+    "description": "Stan na drugom katu s dnevnim prostorom, dvije sobe i natkrivenim balkonom, uz pristup tavanskom prostoru.",
+    "floorPlan": "/img/tlocrt-b-s6.webp"
   },
   {
     "id": "A-S1",

@@ -42,6 +42,32 @@ describe('podaci', () => {
     expect(buildingAUnits.every((u) => !u.extraWC)).toBe(true);
   });
 
+  it('zgrada B: prodajne površine su točno one koje je odredio vlasnik', () => {
+    const sales = Object.fromEntries(buildingBUnits.map((u) => [u.unit, u.area]));
+    expect(sales).toEqual({ S1: 89.22, S2: 83.33, S3: 70.31, S4: 68.27, S5: 70.31, S6: 68.27 });
+  });
+
+  it('zgrada B: prostorije i vanjski dijelovi točno prema arhitektonskom projektu', () => {
+    const r2 = (n: number) => Math.round(n * 100) / 100;
+    const spec: Record<string, { net: number; living: number; out: [string, number, number][] }> = {
+      S1: { net: 60.47, living: 25.42, out: [['Natkrivena terasa', 11.26, 0.5], ['Nenatkrivena terasa', 5.14, 0.25]] },
+      S2: { net: 59.07, living: 24.02, out: [['Natkrivena terasa', 9.88, 0.5], ['Nenatkrivena terasa', 5.14, 0.25]] },
+      S3: { net: 60.47, living: 25.42, out: [['Natkriveni balkon', 9.81, 0.5]] },
+      S4: { net: 59.07, living: 24.02, out: [['Natkriveni balkon', 8.51, 0.5]] },
+      S5: { net: 60.47, living: 25.42, out: [['Natkriveni balkon', 9.81, 0.5]] },
+      S6: { net: 59.07, living: 24.02, out: [['Natkriveni balkon', 8.51, 0.5]] },
+    };
+    for (const u of buildingBUnits) {
+      const s = spec[u.unit]!;
+      expect(u.rooms.map((r) => [r.name, r.area])).toEqual([
+        ['Ulaz', 5.46], ['WC', 2.75], ['Soba', 10.92], ['Kupaonica', 4.5], ['Soba', 11.42], ['Dnevni prostor', s.living],
+      ]);
+      expect(u.netArea).toBe(s.net);
+      expect(r2(u.rooms.reduce((a, r) => a + r.area, 0))).toBe(s.net);
+      expect(u.outdoor.map((o) => [o.name, o.area, o.coefficient])).toEqual(s.out);
+    }
+  });
+
   it('FAQ ima 12 pitanja', () => {
     expect(faqJson).toHaveLength(12);
   });

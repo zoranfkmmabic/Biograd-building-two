@@ -273,7 +273,7 @@ tbody tr:hover td, tbody tr.sel td { background: rgba(255, 255, 255, 0.08); }
 .card .rooms { grid-template-columns: minmax(0, 1fr); margin: 0.5rem 0 1rem; }
 .card .btn { margin-top: auto; align-self: flex-start; }
 .plan-link { display: block; background: #fff; border-top: 1px solid var(--panel-line); }
-.plan-link img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
+.plan-link img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
 .build { margin-top: 3rem; }
 .build h3 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 0.5rem; }
 .build > p { color: #cfe3e1; }
@@ -377,6 +377,7 @@ tbody tr:hover td, tbody tr.sel td { background: rgba(255, 255, 255, 0.08); }
 .karta-play { min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 999px; background: var(--sea); color: #04282c; font: 700 0.9375rem var(--font); cursor: pointer; }
 .js .karta-play { display: inline-block; }
 .karta-play { display: none; }
+a.karta-play { display: inline-flex; align-items: center; text-decoration: none; }
 .karta-map { position: relative; height: 32.5rem; background: #cfe6ec; }
 .karta-hint { position: absolute; left: 0.75rem; bottom: 2.1rem; z-index: 2; background: rgba(7, 54, 62, 0.9); color: #fff; font-size: 0.8125rem; padding: 0.35rem 0.75rem; border-radius: 999px; pointer-events: none; }
 .karta-note { margin: 0; padding: 0.6rem 1.75rem 1rem; font-size: 0.8125rem; color: var(--mute); max-width: none; }
@@ -504,3 +505,14 @@ tbody tr:hover td, tbody tr.sel td { background: rgba(255, 255, 255, 0.08); }
 .ts-box:not(:empty) { min-height: 65px; }
 .inquiry button[disabled] { opacity: 0.7; cursor: progress; }
 .ok-msg a { color: #fff; text-decoration: underline; }
+.rooms li.sum, .rooms li.sales { grid-column: 1 / -1; font-weight: 700; }
+.rooms li.sales { border-bottom: 2px solid var(--sea); }
+.rooms li.out span { font-size: 0.875rem; }
+.rooms li.out { grid-column: 1 / -1; }
+.rooms-note { margin: -0.4rem 0 1rem; font-size: 0.8125rem; color: #5b6b6d; }
+.plan-cap { display: block; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8125rem; color: #5b6b6d; text-align: center; }
+.drawings { margin-top: 3rem; }
+.drawings h3 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 0.5rem; }
+.drawings > p { color: #cfe3e1; margin-bottom: 1rem; }
+.drawings .trio img { aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 12px; }
+.dr-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
