@@ -9,6 +9,7 @@ Every decision the owner makes is recorded here, newest first.
 | 33 | Sales areas (B) | Owner: S1 89,22 · S2 83,33 · S3 70,31 · S4 68,27 · S5 70,31 · S6 68,27 m². Room-by-room areas taken from the architectural project (private PDF in `nacrti/`, never published). |
 | 34 | Price | **3.900 €/m²** (was 4.000). |
 | 35 | Early-payment discount | **100 €/m²** (was 200) for 50 % paid by 31. 1. 2027. |
+| 37 | Area difference | Owner: sales area − (net indoor + outdoor × project coefficients) = **share of parking and surroundings** (S1 21,84 · S2 18,04 · S3–S6 4,94 m²). Shown as its own row, computed from data. |
 | 36 | Floor plans | Only plans from the architectural project, per unit plus whole-building drawing(s); title blocks, stamps and all person names cropped out. |
 
 ## 2026-11-29 — Release 0.2.0 (Phase 2 live)

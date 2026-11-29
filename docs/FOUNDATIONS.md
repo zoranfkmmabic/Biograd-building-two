@@ -112,6 +112,8 @@ Layout: 2 apartments per floor. **West** = S1, S3, S5. **East** = S2, S4, S6. Gr
 
 Project totals with its own coefficients (indoor + weighted outdoor): S1 67,38 · S2 65,29 · S3 65,37 · S4 63,33 · S5 65,37 · S6 63,33 (gross incl. full outdoor: 76,87 · 74,09 · 70,28 · 67,58 · 70,28 · 67,58). These do **not** equal the owner's sales areas; the site shows the project's room breakdown and the owner's sales area unchanged.
 
+The difference is the unit's **share of parking and surroundings** ("udio u parkingu i okolišu"; owner confirmed 29 Nov 2026): S1 21,84 · S2 18,04 · S3–S6 4,94 m². Sales area = net indoor + outdoor × coefficient + that share. It is computed in `src/lib/areas.ts` (weighted rows rounded half-to-even, matching the project totals above) and shown as its own row in the unit breakdown.
+
 Building A (all sold, prices not shown) keeps its old prototype data unchanged.
 
 Unit descriptions (Croatian, approved):

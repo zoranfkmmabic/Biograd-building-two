@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { areaBreakdown } from '../lib/areas';
 
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Očekivan format GGGG-MM');
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Očekivan format GGGG-MM-DD');
@@ -92,6 +93,9 @@ export const unitSchema = z
   })
   .refine((u) => u.netArea === undefined || round2(u.rooms.reduce((s, r) => s + r.area, 0)) === u.netArea, {
     message: 'netArea mora biti zbroj površina prostorija',
+  })
+  .refine((u) => u.building !== 'B' || areaBreakdown(u).shareParkingSurroundings >= 0, {
+    message: 'Udio u parkingu i okolišu (prodajna − projektni zbroj) ne smije biti negativan',
   });
 
 export const unitsSchema = z.array(unitSchema).superRefine((units, ctx) => {

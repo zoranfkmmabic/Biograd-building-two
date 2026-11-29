@@ -5,6 +5,7 @@ import Photo from './Photo.astro';
 import { buildingBUnits, construction, drawings, site } from '../data';
 import type { Unit } from '../data/schema';
 import { asset } from '../lib/images';
+import { areaBreakdown } from '../lib/areas';
 import { discountedPrice, formatEUR, formatM2, price } from '../lib/price';
 import { discountDeadlineText, freeUnits, moveInName } from '../lib/building';
 
@@ -15,6 +16,7 @@ const defaultUnit = (freeUnits[0] ?? buildingBUnits[0])!.unit;
 const moveInMonth = moveInName(site.buildingB.moveIn);
 
 const m2 = formatM2;
+const AREA_NOTE = 'Prodajna površina = neto unutra + vanjski prostori po koeficijentu + udio u parkingu i okolišu.';
 const eur = (u: Unit) => formatEUR(price(u.area, site));
 
 function chips(u: Unit): { icon: string; text: string; accent?: boolean }[] {
@@ -35,16 +37,19 @@ function chips(u: Unit): { icon: string; text: string; accent?: boolean }[] {
   return c;
 }
 
-type Row = { label: string; value: string; kind?: 'sum' | 'out' | 'sales' };
+type Row = { label: string; value: string; kind?: 'sum' | 'out' | 'share' | 'sales' };
 
 /** Razrada površina kako je u projektu: prostorije, ukupno neto, vanjski dijelovi, prodajna površina. */
 function roomRows(u: Unit): Row[] {
   const rows: Row[] = [];
   for (const r of u.rooms) rows.push({ label: r.code ? `${r.code} ${r.name}` : r.name, value: m2(r.area) });
   if (u.netArea !== undefined) rows.push({ label: 'Ukupno neto (unutra)', value: m2(u.netArea), kind: 'sum' });
-  for (const o of u.outdoor) {
-    rows.push({ label: `${o.code} ${o.name}, koef. ${o.coefficient.toFixed(2).replace('.', ',')}`, value: m2(o.area), kind: 'out' });
+  const b = areaBreakdown(u);
+  for (const o of b.outdoor) {
+    const coef = o.coefficient.toFixed(2).replace('.', ',');
+    rows.push({ label: `${o.code} ${o.name}`, value: `${m2(o.area)} × ${coef} = ${m2(o.weighted)}`, kind: 'out' });
   }
+  rows.push({ label: 'Udio u parkingu i okolišu', value: m2(b.shareParkingSurroundings), kind: 'share' });
   rows.push({ label: 'Prodajna površina', value: m2(u.area), kind: 'sales' });
   rows.push({ label: 'Parking', value: '2 mjesta' });
   return rows;
@@ -149,6 +154,7 @@ const constructionMonth = construction.dateLabel;
             <ul class="rooms">
               {roomRows(u).map((r) => <li class={r.kind}><span>{r.label}</span><b>{r.value}</b></li>)}
             </ul>
+            <p class="rooms-note">{AREA_NOTE}</p>
             {u.description && <p class="ddesc">{u.description}</p>}
             {u.status !== 'prodano' && <a class="btn btn-sea" href="#kontakt" data-ask={u.unit}>Pošalji upit za {u.unit}</a>}
           </div>
@@ -201,6 +207,7 @@ const constructionMonth = construction.dateLabel;
             <ul class="rooms">
               {roomRows(u).map((r) => <li class={r.kind}><span>{r.label}</span><b>{r.value}</b></li>)}
             </ul>
+            <p class="rooms-note">{AREA_NOTE}</p>
             <a class="btn btn-sea" href="#kontakt" data-ask={u.unit}>Pošalji upit za {u.unit}</a>
           </div>
           {u.floorPlan && (

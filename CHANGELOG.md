@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 #### Changed
 
+- Unit breakdown now shows "Udio u parkingu i okolišu" (sales area − project sum; S1 21,84 / S2 18,04 / S3–S6 4,94 m², owner confirmed 29 Nov 2026) and weighted outdoor values (area × coefficient), so the list sums to the sales area; computed in `src/lib/areas.ts`, schema requires share ≥ 0.
 - Price is now 3.900 €/m² (was 4.000); early-payment discount is 100 €/m² (was 200), so 3.800 €/m² with discount. Free units: S4/S6 266.253 € (259.426 € with discount), S5 274.209 € (267.178 €, saving 7.031 €).
 - Building B units S1–S6: rooms, net indoor area, outdoor parts (terraces/balconies with the project coefficients) and sales areas (89,22 / 83,33 / 70,31 / 68,27 / 70,31 / 68,27 m²) in `units.json`. `area` is the sales area and drives all prices. The project's own weighted totals differ from the sales areas; the site shows the project's room breakdown plus the owner's sales area.
 - Unit cards and detail panel list every room (with project room code), "Ukupno neto (unutra)", outdoor parts with coefficients and "Prodajna površina"; the units table shows net indoor and sales area.

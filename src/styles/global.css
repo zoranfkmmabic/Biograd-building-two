@@ -494,6 +494,8 @@ tbody tr:hover td, tbody tr.sel td { background: rgba(255, 255, 255, 0.08); }
 .rooms li.sum, .rooms li.sales { grid-column: 1 / -1; font-weight: 700; }
 .rooms li.sales { border-bottom: 2px solid var(--sea); }
 .rooms li.out span { font-size: 0.875rem; }
+.rooms li.out { grid-column: 1 / -1; }
+.rooms-note { margin: -0.4rem 0 1rem; font-size: 0.8125rem; color: #5b6b6d; }
 .plan-cap { display: block; text-decoration: none; padding: 0.4rem 0.8rem; font-size: 0.8125rem; color: #5b6b6d; text-align: center; }
 .drawings { margin-top: 3rem; }
 .drawings h3 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 0.5rem; }

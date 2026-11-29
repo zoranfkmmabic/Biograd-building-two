@@ -3,6 +3,7 @@ import { dirname, extname, join, normalize, relative, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest';
 import { buildingBUnits, site } from '../../src/data';
 import { discountedPrice, formatEUR, formatM2, price } from '../../src/lib/price';
+import { areaBreakdown } from '../../src/lib/areas';
 
 const DIST = resolve(process.cwd(), 'dist');
 const TEXT_EXT = new Set(['.html', '.css', '.js', '.mjs', '.json', '.txt', '.xml', '.svg', '.webmanifest', '.map']);
@@ -123,6 +124,10 @@ describe('stranice i sadržaj (Faza 1)', () => {
       expect(card).toContain('Ukupno neto (unutra)');
       expect(card).toContain(nbsp(formatM2(u.netArea ?? 0)));
       expect(card).toContain('Prodajna površina');
+      expect(card).toContain('Udio u parkingu i okolišu');
+      expect(card).toContain(nbsp(formatM2(areaBreakdown(u).shareParkingSurroundings)));
+      expect(card).toContain('+ udio u parkingu i okolišu.');
+      for (const o of areaBreakdown(u).outdoor) expect(card).toContain(nbsp(`${formatM2(o.area)} × ${o.coefficient.toFixed(2).replace('.', ',')} = ${formatM2(o.weighted)}`));
       expect(card).toContain(nbsp(formatM2(u.area)));
       expect(card).toContain('Tlocrt iz arhitektonskog projekta');
       for (const r of u.rooms) expect(card).toContain(nbsp(formatM2(r.area)));
