@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Sitemap: dodati nakon što se stranica objavi na konačnoj adresi (faza 4b)

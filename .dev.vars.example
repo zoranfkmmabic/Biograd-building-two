@@ -1,0 +1,8 @@
+# Kopirajte u .dev.vars (datoteka je u .gitignore) za lokalni razvoj s `wrangler dev`.
+# U produkciji ove vrijednosti idu kao tajne: `npx wrangler secret put TURNSTILE_SECRET`.
+
+# Cloudflare Turnstile secret key (faza 3: zaštita obrasca od spama)
+TURNSTILE_SECRET=
+
+# E-adresa na koju stižu upiti (faza 3)
+NOTIFY_EMAIL=

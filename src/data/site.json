@@ -1,0 +1,28 @@
+{
+  "company": {
+    "name": "MP PREMIUM REAL ESTATE d.o.o.",
+    "oib": "05803266844",
+    "address": "Zagrebačka 93, Voloder"
+  },
+  "contact": {
+    "email": "info@mp-premium.com",
+    "phone": "+385 91 947 5006",
+    "whatsapp": "385919475006"
+  },
+  "buildingB": {
+    "address": "Ulica Krešimira Ćosića 1, 23210 Biograd na Moru",
+    "moveIn": "2027-11",
+    "energyClass": "A+"
+  },
+  "pricing": {
+    "pricePerM2": 4000,
+    "earlyDiscountPerM2": 200,
+    "discountDeadline": "2027-01-31",
+    "discountDeadlineConfirmed": false
+  },
+  "plot": {
+    "lat": 43.93569,
+    "lon": 15.45867,
+    "confirmed": false
+  }
+}
