@@ -9,17 +9,17 @@ export const GET: APIRoute = () => {
   const free = buildingBUnits.filter((u) => u.status === 'slobodno');
   const sideLabel = { zapad: 'zapad', istok: 'istok' } as const;
   const lines = buildingBUnits.map((u) => {
-    const base = `- ${u.unit}, ${u.floorLabel.toLowerCase()}, ${sideLabel[u.side]}, ${formatM2(u.area)}`;
-    const garden = u.garden ? `, vrt ${String(u.garden).replace('.', ',')} m²` : '';
+    const net = u.netArea !== undefined ? `, neto unutra ${formatM2(u.netArea)}` : '';
+    const base = `- ${u.unit}, ${u.floorLabel.toLowerCase()}, ${sideLabel[u.side]}, prodajna površina ${formatM2(u.area)}${net}`;
     return u.status === 'slobodno'
-      ? `${base}${garden}: ${formatEUR(price(u.area, site))}, slobodno`
-      : `${base}${garden}: ${u.status}`;
+      ? `${base}: ${formatEUR(price(u.area, site))}, slobodno`
+      : `${base}: ${u.status}`;
   });
   const aSold = buildingAUnits.every((u) => u.status === 'prodano');
 
   const body = `# ${site.company.name} · Zgrada B, Biograd na Moru
 
-> Novogradnja sa 6 stanova u Biogradu na Moru (Hrvatska). Adresa zgrade B: ${site.buildingB.address}. Zgrada A (Put Grande) je dovršena${aSold ? ' i svi njezini stanovi su prodani' : ''}. Zgrada B gradi se odmah iza zgrade A, ulaz je s istočne strane. Cijena ${formatEUR(site.pricing.pricePerM2)}/m². Energetski razred ${site.buildingB.energyClass}. Svaki stan u zgradi B ima kupaonicu i dodatni WC, natkrivenu terasu i 2 parkirna mjesta.
+> Novogradnja sa 6 stanova u Biogradu na Moru (Hrvatska). Adresa zgrade B: ${site.buildingB.address}. Zgrada A (Put Grande) je dovršena${aSold ? ' i svi njezini stanovi su prodani' : ''}. Zgrada B gradi se odmah iza zgrade A, ulaz je s istočne strane. Cijena ${formatEUR(site.pricing.pricePerM2)}/m². Energetski razred ${site.buildingB.energyClass}. Svaki stan u zgradi B ima kupaonicu i dodatni WC, natkrivenu terasu ili balkon i 2 parkirna mjesta. Površine prostorija preuzete su iz arhitektonskog projekta.
 
 ## Stanovi u zgradi B
 ${lines.join('\n')}

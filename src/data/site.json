@@ -15,8 +15,8 @@
     "energyClass": "A+"
   },
   "pricing": {
-    "pricePerM2": 4000,
-    "earlyDiscountPerM2": 200,
+    "pricePerM2": 3900,
+    "earlyDiscountPerM2": 100,
     "discountDeadline": "2027-01-31",
     "discountDeadlineConfirmed": true
   },

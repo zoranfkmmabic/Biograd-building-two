@@ -66,11 +66,11 @@ MP PREMIUM REAL ESTATE d.o.o. · OIB 05803266844 · Zagrebačka 93, Voloder · i
 
 ## 2. Pricing & sales terms (business rules)
 
-- **Price: 4.000 €/m²** for all apartments (Building B). The price is the apartment's total area × 4.000 €.
+- **Price: 3.900 €/m²** for all apartments (Building B) — updated 29 Nov 2026 (was 4.000 €/m²). The price is the apartment's **sales area** (prodajna površina) × 3.900 €.
 - **VAT (PDV) included.**
 - The buyer **does not pay real-estate transfer tax** (porez na promet nekretnina), because they buy from a company.
 - **No agency:** direct from the developer. The buyer saves about 2 % commission.
-- **Early payment discount: 200 €/m²** if the buyer pays **50 % of the price by January 2027** (do siječnja 2027.).
+- **Early payment discount: 100 €/m²** (updated 29 Nov 2026, was 200 €/m²; so 3.800 €/m² effective) if the buyer pays **50 % of the price by January 2027** (do siječnja 2027.).
 - **Bank loan:** allowed. The bank pays out only after the occupancy permit (uporabna dozvola), so **a 100 % loan purchase gets no discount**. **50 % paid now + the rest by loan does get the discount.**
 - **2 parking spaces** included with every apartment.
 - Apartments are sold **unfurnished**. Interior renders show a suggested design. "Key-in-hand" furnishing is available by agreement.
@@ -78,13 +78,13 @@ MP PREMIUM REAL ESTATE d.o.o. · OIB 05803266844 · Zagrebačka 93, Voloder · i
 - EU citizens buy under the same conditions as Croatians. Non-EU buyers should contact the developer.
 - **Do NOT mention the reserve fund (pričuva).**
 
-### Computed prices (Building B, free units)
+### Computed prices (Building B, free units) — updated 29 Nov 2026 from the architectural project
 
-| Unit | Floor | Side | Area | Price (4.000 €/m²) | With discount (3.800 €/m²) |
-|---|---|---|---|---|---|
-| S4 | 1st floor | East | 63,82 m² | **255.280 €** | 242.516 € |
-| S5 | 2nd floor | West | 65,55 m² | **262.200 €** | 249.090 € |
-| S6 | 2nd floor | East | 63,82 m² | **255.280 €** | 242.516 € |
+| Unit | Floor | Side | Sales area | Price (3.900 €/m²) | With discount (3.800 €/m²) | Saving |
+|---|---|---|---|---|---|---|
+| S4 | 1st floor | East | 68,27 m² | **266.253 €** | 259.426 € | 6.827 € |
+| S5 | 2nd floor | West | 70,31 m² | **274.209 €** | 267.178 € | 7.031 € |
+| S6 | 2nd floor | East | 68,27 m² | **266.253 €** | 259.426 € | 6.827 € |
 
 Prices must be **computed from the data**, never hard-coded in copy.
 
@@ -97,18 +97,22 @@ Prices must be **computed from the data**, never hard-coded in copy.
 **Same status in BOTH buildings:** S1, S2, S3 are **sold**. S4, S5, S6 are **free**.
 **Building A: all 6 units are sold** (owner confirmed 29 Nov 2026).
 
-Layout: 2 apartments per floor. **West** = S1, S3, S5. **East** = S2, S4, S6. Corner loggias face south-west and south-east. Ground-floor units have private gardens.
+**Updated 29 Nov 2026 from the architectural project (MAPA 1, Building B "Biograd II", Sept 2025).** Room areas are the project's net areas (netto površine, sheets C.1.4–C.1.6 and "Iskaz ukupne ploštine podne površine zgrade", B.2.5–B.2.7). The sales area (prodajna površina) is the owner's figure and is what prices are computed from.
 
-| ID | Floor | Side | Total m² | Status | Rooms (m²) |
-|---|---|---|---|---|---|
-| S1 | Prizemlje (ground) | West | 99,08 | **Sold** | Hall 3,9 · Living 27,6 · Bathroom 4,5 · Extra WC ✓ · Bedroom 1 10,9 · Bedroom 2 11,4 · Covered terrace 11,3 · Open terrace 5,1 · Garden 132,6 |
-| S2 | Prizemlje | East | 86,48 | **Sold** | Hall 3,9 · Living 26,2 · Bathroom 4,5 · Extra WC ✓ · Bedroom 1 10,9 · Bedroom 2 11,4 · Covered terrace 9,9 · Open terrace 6,5 · Garden 180,1 |
-| S3 | 1. kat | West | 65,55 | **Sold** | Hall 3,9 · Living 27,6 · Bathroom 4,5 · Extra WC ✓ · Bedroom 1 10,9 · Bedroom 2 11,4 · Covered terrace 9,0 |
-| S4 | 1. kat | East | 63,82 | **Free** | Hall 3,9 · Living 26,2 · Bathroom 4,5 · Extra WC ✓ · Bedroom 1 10,9 · Bedroom 2 11,4 · Covered terrace 7,7 |
-| S5 | 2. kat | West | 65,55 | **Free** | Hall 3,9 · Living 27,6 · Bathroom 4,5 · Extra WC ✓ · Bedroom 1 10,9 · Bedroom 2 11,4 · Covered terrace 9,0 |
-| S6 | 2. kat | East | 63,82 | **Free** | Hall 3,9 · Living 26,2 · Bathroom 4,5 · Extra WC ✓ · Bedroom 1 10,9 · Bedroom 2 11,4 · Covered terrace 7,7 |
+Layout: 2 apartments per floor. **West** = S1, S3, S5. **East** = S2, S4, S6. Ground-floor units have covered and uncovered terraces with access to the landscaped plot (the project gives no per-unit garden or parking area: 305,81 m² of landscaped ground on the whole plot, 12 parking spaces for 6 units).
 
-Building A has the same areas but **no extra WC**.
+| ID | Floor | Side | Sales area (m²) | Status | Indoor net rooms (m², project) | Net indoor | Outdoor (m², coefficient) |
+|---|---|---|---|---|---|---|---|
+| S1 | Prizemlje (ground) | West | 89,22 | **Sold** | Ulaz 5,46 · WC 2,75 · Soba 10,92 · Kupaonica 4,50 · Soba 11,42 · Dnevni prostor 25,42 | 60,47 | Natkrivena terasa 11,26 (×0,50) · Nenatkrivena terasa 5,14 (×0,25) |
+| S2 | Prizemlje | East | 83,33 | **Sold** | Ulaz 5,46 · WC 2,75 · Soba 10,92 · Kupaonica 4,50 · Soba 11,42 · Dnevni prostor 24,02 | 59,07 | Natkrivena terasa 9,88 (×0,50) · Nenatkrivena terasa 5,14 (×0,25) |
+| S3 | 1. kat | West | 70,31 | **Sold** | as S1 (living 25,42) | 60,47 | Natkriveni balkon 9,81 (×0,50) |
+| S4 | 1. kat | East | 68,27 | **Free** | as S2 (living 24,02) | 59,07 | Natkriveni balkon 8,51 (×0,50) |
+| S5 | 2. kat | West | 70,31 | **Free** | as S1 (living 25,42) | 60,47 | Natkriveni balkon 9,81 (×0,50) |
+| S6 | 2. kat | East | 68,27 | **Free** | as S2 (living 24,02) | 59,07 | Natkriveni balkon 8,51 (×0,50) |
+
+Project totals with its own coefficients (indoor + weighted outdoor): S1 67,38 · S2 65,29 · S3 65,37 · S4 63,33 · S5 65,37 · S6 63,33 (gross incl. full outdoor: 76,87 · 74,09 · 70,28 · 67,58 · 70,28 · 67,58). These do **not** equal the owner's sales areas; the site shows the project's room breakdown and the owner's sales area unchanged.
+
+Building A (all sold, prices not shown) keeps its old prototype data unchanged.
 
 Unit descriptions (Croatian, approved):
 - **S1:** Prostran stan u prizemlju s natkrivenom i otvorenom terasom te bujnim privatnim vrtom, idealnim za bazen ili dječju igru.
