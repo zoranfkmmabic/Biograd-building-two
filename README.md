@@ -7,12 +7,12 @@ Stanove prodaje izravno tvrtka **MP PREMIUM REAL ESTATE d.o.o.**, bez agencije.
 ## Trenutno stanje
 
 - **Faza 1** – prva stranica spremna za objavu na Cloudflare Workers (pregledni link). Početna stranica je na hrvatskom; engleska i njemačka verzija su zasad rezervirana mjesta.
-- **Adresa stranice uživo:** uskoro.
+- **Adresa stranice uživo:** https://mp-premium-biograd.mp-premium.workers.dev (privremena, kasnije www.mp-premium.com).
 
 ## Poveznice
 
 - Repozitorij (mjesto gdje se čuva sadržaj stranice): https://github.com/zoranfkmmabic/Biograd-building-two
-- Adresa stranice uživo: uskoro
+- Adresa stranice uživo: https://mp-premium-biograd.mp-premium.workers.dev
 - Korisnički vodič za vlasnika: [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
 - Temelji projekta: [docs/FOUNDATIONS.md](docs/FOUNDATIONS.md)
 - Zapis odluka vlasnika: [docs/DECISIONS.md](docs/DECISIONS.md)
